@@ -1,12 +1,13 @@
-# Naskah selingan pekan 2 KOSTA: Al-Khawarizmi dan kata "algoritma". Revisi 20 Des 2026 (panel: penjelasan dituntaskan, lafal huruf a dan i).
+# Contoh naskah video panjang mendatar (cerita + bedah kode): Al-Khawarizmi dan kata "algoritma".
+# Dipakai bersama contoh/panjang/render.py. Rujukan "ep002" dst. menunjuk episode pendek yang sudah tayang (kilas balik).
 # Tiap segmen: (id, adegan, teks layar/subtitle, teks TTS atau None = sama)
 SEG = [
  ('s01', 'kait',
   'Algoritma. Kata yang kamu dengar tiap hari ini ternyata berasal dari nama seseorang. Algoritma media sosial, algoritma belanja daring, semuanya membawa nama orang yang hidup sekitar 1.200 tahun lalu di Bagdad.',
   'Algoritma. Kata yang kamu dengar tiap hari ini ternyata berasal dari nama seseorang. Algoritma media sosial, algoritma belanja daring, semuanya membawa nama orang yang hidup sekitar seribu dua ratus tahun lalu di Bagdad.'),
  ('s02', 'judul',
-  'Halo, selamat datang di selingan Sabtu di kanal KOSTA. Di selingan, kita bercerita dulu, lalu membedah ceritanya dengan kode. Hari ini: dari mana kata algoritma berasal, lalu di akhir kita tulis ulang resep berumur seribu tahun lebih dengan Python.',
-  'Halo, selamat datang di selingan Sabtu di kanal KOSTA. Di selingan, kita bercerita dulu, lalu membedah ceritanya dengan kode. Hari ini: dari mana kata algoritma berasal, lalu di akhir kita tulis ulang resep berumur seribu tahun lebih dengan paiton.'),
+  'Halo, selamat datang di video panjang pekan ini. Di video panjang, kita bercerita dulu, lalu membedah ceritanya dengan kode. Hari ini: dari mana kata algoritma berasal, lalu di akhir kita tulis ulang resep berumur seribu tahun lebih dengan Python.',
+  'Halo, selamat datang di video panjang pekan ini. Di video panjang, kita bercerita dulu, lalu membedah ceritanya dengan kode. Hari ini: dari mana kata algoritma berasal, lalu di akhir kita tulis ulang resep berumur seribu tahun lebih dengan paiton.'),
  ('s03', 'kilas',
   'Ingat lagi ep002: algoritma itu resep, yaitu langkah-langkah yang jelas, berurutan, dan pasti selesai. Di ep003 kita kenal istilah vektor, yang di Python ditulis sebagai list, yaitu deretan kotak, dan indeks, yaitu nomor urut tiap kotak. Di ep004, resep itu dapat dua bumbu: perulangan, untuk mengulang langkah, dan percabangan, untuk memilih langkah. Ingat tiga hal itu, nanti kita pakai.',
   'Ingat lagi episode dua: algoritma itu resep, yaitu langkah-langkah yang jelas, berurutan, dan pasti selesai. Di episode tiga kita kenal istilah vektor, yang di paiton ditulis sebagai list, yaitu deretan kotak, dan indeks, yaitu nomor urut tiap kotak. Di episode empat, resep itu dapat dua bumbu: perulangan, untuk mengulang langkah, dan percabangan, untuk memilih langkah. Ingat tiga hal itu, nanti kita pakai.'),

@@ -1,0 +1,53 @@
+# Gerbang naskah, gerbang kode, dan protokol pemeriksa
+
+## Gerbang naskah
+
+1. **Riset dulu.** Konsep dicek ke sumber tepercaya. Angka resmi dicek ke sumber aslinya, dengan periode dan cakupannya. Jangan mengarang angka atau sumber. Baca evaluasi atau umpan balik terbaru kanal bila ada.
+2. **Tulis** dengan gaya kanal (bawaan: Feynman dan Sokrates). Konsep yang belum tayang (lihat daftar episode kanal) tidak boleh dipakai tanpa dijelaskan.
+3. **Teks suara terpisah dari teks layar.**
+   - Video pendek: markup `{tampil|lafal}` di `epNNN/naskah.py`, satu kalimat satu baris TTS (contoh `contoh/naskah_pendek.py`).
+   - Video panjang: `SEG = [(id, adegan, teks_layar, teks_tts_atau_None)]` (contoh `contoh/panjang/naskah.py`).
+   - Angka, simbol, dan persen ditulis dalam kata di teks suara.
+4. **Hitung ulang semua angka** dengan R, Python, atau Julia, dan simpan skripnya (mis. `sumber/data.R`).
+5. **Panel pemeriksa** dijalankan sebagai subagen paralel dengan brief dari `referensi/brief-panel.md`. Peran wajib:
+   - pemula (lulusan SMA): mendaftar tiap kata atau frasa yang perlu ditanya maksudnya;
+   - 3–5 pakar sesuai isi: teori, definisi, kebenaran angka (hitung ulang);
+   - agen bahasa (EYD V, KBBI);
+   - public speaking (ritme untuk TTS, kalimat terlalu panjang, jeda);
+   - YouTuber (kait, retensi, penutup yang memancing komentar).
+   Tambahan sesuai isi: pakar visualisasi, ahli sampling dan statistik resmi (bila ada angka survei), profesor matematika/statistik/pemrograman, praktisi bahasa kode yang dipakai. Video panjang bercerita: pemeriksa prasyarat (hanya episode yang sudah tayang, judul ≤ 70 karakter) dan pakar sejarah (tiap tanggal, nama, angka, kutipan dicocokkan ke sumber primer atau ilmiah; klaim tanpa sumber dibuang atau ditulis "menurut cerita yang beredar").
+   Subagen tidak memanggil alat pesan, tidak memasang paket, hanya menulis laporannya ke `rev/A-panel-pN.md`.
+6. **Lulus** bila tidak ada [WAJIB], "salah", atau "kurang tepat" yang terbuka. Terapkan semua WAJIB persis, jaga jumlah kata ±10%, ukur ulang perkiraan durasi (pendek: narasi ≤ 115 dtk pada ±2,45 kata/dtk). Simpan versi sebelumnya sebagai `naskah.py.sebelum-<tanggal>-panelN`.
+
+### Aturan isi yang wajib diperiksa panel
+
+- Angka statistik resmi dari survei adalah estimasi tertimbang sesuai rancangan sampel, bukan rata-rata biasa. Contoh hitung sederhana ditegaskan sebagai contoh. Sebut periode dan cakupan.
+- Teknik sampling: jangan menyiratkan acak sederhana satu-satunya cara. Kuncinya sampel representatif dari rancangan probabilitas yang sesuai (acak sederhana, sistematik, berstrata, klaster, bertahap, PPS), peluang terpilih diketahui, dan penimbang bila perlu.
+- Jangan menyiratkan sebab-akibat dari korelasi.
+- Fakta sejarah memakai istilah zamannya; notasi modern ditandai "dalam notasi sekarang". Potret tokoh dari sumber terbuka dengan sumber dicatat; potret yang tidak pasti diberi label "diduga".
+- Video bercerita: korban disampaikan dengan hormat tanpa gambar korban, perang dibahas netral, sisi gelap tokoh disebut jujur dan singkat, data rekaan diberi label.
+- Aturan isi khusus kanal (istilah baku, rumusan definisi) dari catatan kanal.
+
+## Gerbang kode
+
+- Semua kode di layar dan di deskripsi dijalankan; keluarannya dicocokkan dengan naskah, layar, dan deskripsi.
+- Kode deskripsi tanpa tanda lebih kecil dan lebih besar bila platform menolaknya (R: pakai `%in% 0:30`, `ceiling(p - runif(n))`; Python dan Julia bentuk setara). Jalankan ulang versi deskripsi, lalu cek dengan grep.
+- Gaya kode kanal (mis. R memakai `=` untuk penugasan) diperiksa di sini.
+- Syarat layar dari panel dicatat dan diperiksa di gerbang ini (mis. kode Julia dibungkus `function`, `using LinearAlgebra`).
+
+## Protokol pemeriksa Sokrates
+
+Setiap pemeriksa membaca semua bahan, mengajukan 4–8 pertanyaan yang menunjuk kalimat, angka, atau bingkai tertentu (asumsi, definisi, bukti, akibat, sudut pandang lain), menjawabnya dari bahan, memberi label, dan memberi perbaikan konkret beserta dampaknya (TTS ulang, render ulang, atau deskripsi saja). Putaran ulang hanya menilai apakah revisi menutup pertanyaan lama tanpa membuka yang baru. Selera pribadi bukan WAJIB.
+
+```
+PERAN: ...
+PUTARAN: n
+PERTANYAAN:
+1. [WAJIB|SARAN|LOLOS] pertanyaan? (rujukan: S3 kalimat 2)
+   Jawaban dari bahan: ...
+   Perbaikan/Usulan: kalimat pengganti persis
+VONIS: LOLOS|SARAN|WAJIB
+RINGKAS: satu kalimat
+```
+
+Pemeriksa yang sama dipakai untuk gerbang lain (ilustrasi, tampilan, deskripsi) dengan bahan yang sesuai. Hasil cek otomatis yang berlabel PERIKSA harus dinilai pemeriksa pasangannya.

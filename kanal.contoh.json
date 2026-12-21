@@ -1,0 +1,22 @@
+{
+  "nama_kanal": "Nama Kanal",
+  "slogan": "Belajar pelan-pelan, paham beneran",
+  "handle": "@namakanal",
+  "prefiks_berkas": "kanal",
+  "jadwal_pendek": "Sampai besok, 19.00 WIB",
+  "jadwal_panjang": "Video panjang baru tiap Sabtu",
+  "label_panjang": "Video panjang",
+  "ajakan_penutup": "Subscribe biar nggak ketinggalan",
+  "logo": "",
+  "folder_merek": "merek",
+  "trek_musik": "musik/trek.mp3",
+  "suara_tts": "id-ID-ArdiNeural",
+  "model_asr": "~/asr/sherpa-onnx-whisper-small",
+  "bahasa_asr": "id",
+  "pembuka_detik": 1.2,
+  "penutup_detik": 3.0,
+  "crf": "28",
+  "catatan_kanal": "catatan/kanal.md",
+  "kamus_lafal": "catatan/kamus-lafal.md",
+  "daftar_episode": "catatan/episode.md"
+}

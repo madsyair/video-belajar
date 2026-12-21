@@ -4,6 +4,8 @@ import asyncio, os, sys, json, numpy as np, subprocess
 sys.path.insert(0, os.path.dirname(__file__))
 from uji_huruf import tts
 import parselmouth
+import konfig as K
+UJI = os.environ.get("UJI", os.path.join(K.KERJA, "hurufuji")); os.makedirs(UJI, exist_ok=True)
 def analisa(mp3, t0, d):
     wav = mp3.replace('.mp3', '.wav'); subprocess.run(["ffmpeg","-v","quiet","-y","-i",mp3,"-ac","1","-ar","22050",wav])
     s = parselmouth.Sound(wav); a, b = max(0, t0-0.03), t0+max(d, 0.12)+0.12
@@ -22,7 +24,7 @@ def analisa(mp3, t0, d):
 async def main():
     tmpl = sys.argv[1]; out = []
     for i, v in enumerate(sys.argv[2:]):
-        txt = tmpl.replace("{X}", v); mp3 = f"/home/user/kosta/hurufuji/v{i}.mp3"; w = await tts(txt, mp3)
+        txt = tmpl.replace("{X}", v); mp3 = os.path.join(UJI, f"v{i}.mp3"); w = await tts(txt, mp3)
         key = v.strip(",.").split()[0].lower()
         hit = [x for x in w if x[2].strip(",.").lower() == key]
         if not hit: print(json.dumps({"varian": v, "galat": "kata tak ditemukan", "kata": [x[2] for x in w]})); continue

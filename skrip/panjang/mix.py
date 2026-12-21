@@ -1,5 +1,12 @@
-import json, subprocess, re, numpy as np, soundfile as sf, sys
-S="/home/user/s02/"; SR=48000
+"""Campur narasi + musik video panjang: PJ=folder python3 skrip/panjang/mix.py [UNDER_LU]
+Musik diulang (silang 3 dtk), turun 7 dB saat narasi, UNDER LU (bawaan 12) di bawah suara; keluaran
+PJ/audio-musik.wav dan PJ/audio-tanpa-musik.wav (-14 LUFS). Trek: PJ/aset/trek.mp3 bila ada, selain itu trek_musik kanal.json."""
+import json, os, subprocess, re, numpy as np, soundfile as sf, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import konfig as K
+PJ = K.folder_panjang(); sys.path.insert(0, PJ)
+S=PJ+"/"; SR=48000
+TREK = S+"aset/trek.mp3" if os.path.exists(S+"aset/trek.mp3") else K.MUSIK
 TL=json.load(open(S+"timeline.json"))
 UNDER=float(sys.argv[1]) if len(sys.argv)>1 else 12.0
 def lufs(path):
@@ -9,7 +16,7 @@ def loudnorm(inp,out,extra=[]):
     subprocess.run(["ffmpeg","-y","-loglevel","error","-i",inp,"-af","loudnorm=I=-14:TP=-1.5:LRA=11:linear=true","-ar","48000"]+extra+[out],check=True)
 v,_=sf.read(S+"voice.wav"); L=len(v)
 # musik: ulang dengan silang 3 detik
-subprocess.run(["ffmpeg","-y","-loglevel","error","-i",S+"aset/kosta-baris-demi-baris.mp3","-ar","48000","-ac","2","/tmp/m.wav"],check=True)
+subprocess.run(["ffmpeg","-y","-loglevel","error","-i",TREK,"-ar","48000","-ac","2","/tmp/m.wav"],check=True)
 m,_=sf.read("/tmp/m.wav"); xf=3*SR
 out=m.copy()
 while len(out)<L+SR:

@@ -1,4 +1,5 @@
-# Kosta ep015 v1 (Algoritma dan Komputasi Numerik #1: pencarian biner). Markup {tampil|lafal}. Satu kalimat = satu baris TTS.
+# Contoh naskah video pendek vertikal (algoritma: pencarian biner). Markup {tampil|lafal}: teks layar|ejaan untuk TTS.
+# SEGMEN = [(id, tempo, nada, [kalimat ...])]; satu kalimat = satu baris TTS. JEDA = {"teks kalimat": detik} menimpa jeda sesudahnya.
 SEGMEN = [
  ("S1", "+5%", "+2Hz", ["Aku pilih satu angka dari satu sampai seribu.",
    "Kamu cuma boleh menebak sepuluh kali, dan tiap tebakan kujawab: terlalu besar, terlalu kecil, atau benar.",

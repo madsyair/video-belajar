@@ -1,8 +1,9 @@
 """Cek video berpembuka: ASR per cue SRT (sudah digeser) pada video jadi -> WER, lalu loudness.
 python3 cek_bungkus.py VIDEO SRT"""
-import re, sys, subprocess, json, numpy as np, sherpa_onnx, jiwer
-M = "/home/user/asr/sherpa-onnx-whisper-small/small-"
-rec = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=M+"encoder.int8.onnx", decoder=M+"decoder.int8.onnx", tokens=M+"tokens.txt", language="id", task="transcribe", num_threads=4)
+import os, re, sys, subprocess, json, numpy as np, jiwer
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import konfig as K
+rec = K.pengenal_asr()
 raw = subprocess.run(["ffmpeg","-v","quiet","-i",sys.argv[1],"-f","s16le","-ac","1","-ar","16000","-"],capture_output=True).stdout
 y = np.frombuffer(raw, np.int16).astype(np.float32)/32768
 blk = open(sys.argv[2], encoding="utf-8").read().strip().split("\n\n")

@@ -1,13 +1,12 @@
 """Ganti baris narasi tanpa menggeser waktu video. EP=epNNN python3 ganti_baris.py MODE [ID...]
-MODE sisip: ambil audio narasi dari rev/isi-kosta-EP.mp4, ganti baris ID (mis. S6_00) dgn TTS baru, samakan RMS.
+MODE sisip: ambil audio narasi dari rev/isi-<prefiks>-EP.mp4 (video isi tanpa musik), ganti baris ID (mis. S6_00) dgn TTS baru, samakan RMS.
 MODE bangun: TTS ulang semua baris, letakkan di waktu mulai timeline lama (untuk episode tanpa versi narasi saja).
-Baris baru harus muat sebelum baris berikutnya (jeda minimal 0,12 dtk)."""
+Baris baru harus muat sebelum baris berikutnya (jeda minimal 0,12 dtk). Lalu SALIN_VIDEO=1 mux.py."""
 import os, sys, json, asyncio, subprocess, wave, numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
-EP = os.environ["EP"]; D = f"/home/user/kosta/{EP}"; sys.path.insert(0, D)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import konfig as K
+EP, D = K.folder_ep(); sys.path.insert(0, D)
 from naskah import SEGMEN
-import importlib.util
-spec = importlib.util.spec_from_file_location("ttsmod", os.path.join(os.path.dirname(__file__), "tts_fungsi.py")); 
 SR = 48000
 def load(p):
     raw = subprocess.run(["ffmpeg","-v","quiet","-i",p,"-vn","-f","s16le","-ac","1","-ar",str(SR),"-"],capture_output=True).stdout
@@ -15,7 +14,7 @@ def load(p):
 def trim(a):
     idx = np.where(np.abs(a) > 0.01)[0]; s0 = max(0, idx[0]-int(0.03*SR)); s1 = min(len(a), idx[-1]+int(0.08*SR)); return a[s0:s1]
 async def main():
-    import tts_fungsi as T
+    import tts as T
     mode, ids = sys.argv[1], sys.argv[2:]
     tl = json.load(open(D + "/timeline.json")); lines = tl["lines"]
     meta = []
@@ -23,7 +22,7 @@ async def main():
         for i, k in enumerate(ks): meta.append((f"{sid}_{i:02d}", rate, pitch, k))
     assert len(meta) == len(lines), (len(meta), len(lines))
     os.makedirs(D + "/tts_ganti", exist_ok=True)
-    if mode == "sisip": y = load(f"{D}/rev/isi-kosta-{EP}.mp4")
+    if mode == "sisip": y = load(f"{D}/rev/isi-{K.nama_video(EP)}")
     else: y = np.zeros(int((tl["dur"] + 0.5) * SR), np.float32); ids = [m[0] for m in meta]
     lap = []
     for j, (lid, rate, pitch, k) in enumerate(meta):

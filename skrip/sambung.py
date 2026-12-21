@@ -1,4 +1,4 @@
-"""Ganti potongan [a,b) detik di video lama dengan render baru: python3 lib/sambung.py LAMA POTONGAN a b KELUARAN"""
+"""Ganti potongan [a,b) detik di video lama dengan render baru: python3 skrip/sambung.py LAMA POTONGAN a b KELUARAN"""
 import subprocess, sys
 old, part, a, b, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
 fa, fb = int(a * 30), int(b * 30)

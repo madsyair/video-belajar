@@ -4,6 +4,8 @@ import asyncio, os, sys, json, subprocess, numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from uji_huruf import tts
 import parselmouth
+import konfig as K
+UJI = os.environ.get("UJI", os.path.join(K.KERJA, "hurufuji")); os.makedirs(UJI, exist_ok=True)
 def ukur(wav, t, d):
     s=parselmouth.Sound(wav); seg=s.extract_part(t, min(t+d, s.duration)); f=seg.to_formant_burg(0.005,5,5000); p=seg.to_pitch(0.005,70,250)
     ts=[x for x in p.xs() if p.get_value_at_time(x)==p.get_value_at_time(x) and p.get_value_at_time(x)>0]
@@ -14,7 +16,7 @@ async def main():
     tmpl, kunci, vs = sys.argv[1], sys.argv[2:3], sys.argv[3:]
     rate = os.environ.get("RATE","-3%")
     for i,v in enumerate(vs):
-        txt=tmpl.replace("{X}",v); mp3=f"/home/user/kosta/hurufuji/u{i}.mp3"; w=await tts(txt,mp3)
+        txt=tmpl.replace("{X}",v); mp3=os.path.join(UJI, f"u{i}.mp3"); w=await tts(txt,mp3)
         wav=mp3.replace('.mp3','.wav'); subprocess.run(["ffmpeg","-v","quiet","-y","-i",mp3,"-ac","1","-ar","22050",wav])
         key=v.strip(",.").lower(); hits=[x for x in w if x[2].strip(",.:?").lower()==key]
         res=[ukur(wav,a,b) for a,b,_ in hits]

@@ -1,7 +1,11 @@
+"""Rakit narasi video panjang: PJ=folder python3 skrip/panjang/timeline.py -> PJ/voice.wav + PJ/timeline.json
+Jeda: INTRO 0,4, antarsegmen 0,7, OUTRO 1,5 dtk. Takarir per kalimat diselaraskan ke WordBoundary bila jumlah kalimat cocok."""
 import json, re, os, sys, subprocess, numpy as np, soundfile as sf
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import konfig as K
+PJ = K.folder_panjang(); sys.path.insert(0, PJ)
 from naskah import SEG
-A="/home/user/s02/audio"; SR=48000
+A=os.path.join(PJ, "audio"); SR=48000
 INTRO=0.4; GAP=0.7; OUTRO=1.5
 def sentences(t):
     parts=re.split(r'(?<=[.?!:])\s+', t.strip()); return [p for p in parts if p]
@@ -33,7 +37,7 @@ for sid,scene,scr,tts in SEG:
     voice.append(np.zeros(int(GAP*SR))); t+=GAP
 voice.append(np.zeros(int(OUTRO*SR))); t+=OUTRO
 v=np.concatenate(voice)
-sf.write("/home/user/s02/voice.wav", v, SR)
-json.dump(dict(total=len(v)/SR, intro=INTRO, outro=OUTRO, seg=tl), open("/home/user/s02/timeline.json","w"), ensure_ascii=False, indent=1)
+sf.write(os.path.join(PJ, "voice.wav"), v, SR)
+json.dump(dict(total=len(v)/SR, intro=INTRO, outro=OUTRO, seg=tl), open(os.path.join(PJ, "timeline.json"),"w"), ensure_ascii=False, indent=1)
 for s in tl: print(s["sid"], s["scene"], round(s["start"],2), round(s["dur"],2), "align" if s["aligned"] else "PROPORSIONAL", len(s["subs"]))
 print("total", round(len(v)/SR,2))

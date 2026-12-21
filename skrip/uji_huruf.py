@@ -1,17 +1,18 @@
 """Uji lafal huruf tunggal: TTS kalimat pendek, ambil kata huruf lewat WordBoundary, ukur formant vokal (LPC).
 /e/ (é, huruf baku Indonesia: be, ce, de) punya F2 tinggi (~1900-2300 Hz pria); /ə/ (pepet) F2 ~1300-1600 Hz.
 python3 uji_huruf.py "kalimat dengan {X}" varian1 varian2 ..."""
-import asyncio, os, sys, json, subprocess, numpy as np, certifi
-certifi.where = lambda: os.path.expanduser('~/.ccr/ca-bundle.crt')
+import asyncio, os, sys, json, subprocess, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import konfig as K
+PROXY = K.siapkan_proxy()
 import edge_tts
-PROXY = os.environ.get("HTTPS_PROXY")
 async def tts(text, path):
     for k in range(6):
         try: return await _tts(text, path)
         except Exception as e: print("ulang", k, type(e).__name__, file=sys.stderr); await asyncio.sleep(4+4*k)
     raise SystemExit("gagal TTS")
 async def _tts(text, path):
-    c = edge_tts.Communicate(text, "id-ID-ArdiNeural", rate=os.environ.get("RATE","+0%"), proxy=PROXY, boundary="WordBoundary"); w = []
+    c = edge_tts.Communicate(text, K.SUARA, rate=os.environ.get("RATE","+0%"), proxy=PROXY, boundary="WordBoundary"); w = []
     with open(path, "wb") as f:
         async for ch in c.stream():
             if ch["type"] == "audio": f.write(ch["data"])

@@ -1,6 +1,8 @@
-"""Gerbang 3: bandingkan teks TTS dengan ASR per potongan setelah normalisasi angka. EP=epNNN"""
+"""Gerbang suara: bandingkan teks TTS dengan ASR per potongan setelah normalisasi angka. EP=epNNN"""
 import json, os, re, sys, jiwer
-EP = os.environ["EP"]; D = f"/home/user/kosta/{EP}"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import konfig as K
+EP, D = K.folder_ep()
 SAT = "nol satu dua tiga empat lima enam tujuh delapan sembilan".split()
 def sebut(n):
     n = int(n)

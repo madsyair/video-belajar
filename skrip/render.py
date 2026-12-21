@@ -1,10 +1,12 @@
-"""Kosta renderer (umum, EP=epNNN): 1080x1920 30 fps, Pillow + ffmpeg. Render 2x lalu diperkecil (antialias)."""
+"""Perender video pendek vertikal (EP=epNNN): 1080x1920 30 fps, Pillow + ffmpeg. Render 2x lalu diperkecil (antialias)."""
 import json, math, os, random, subprocess, sys
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS, S = 1080, 1920, 30, 2
-EP = os.environ["EP"]; D = f"/home/user/kosta/{EP}"; sys.path.insert(0, D)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))) if "__file__" in globals() else None
+import konfig as K
+EP, D = K.folder_ep(); sys.path.insert(0, D)
 import naskah
 TL = json.load(open(D + "/timeline.json"))
 DUR = TL["dur"]
@@ -144,7 +146,7 @@ def kemajuan(d, t):
     rrect(d, (LEFT, 256, LEFT + (RIGHT - LEFT) * clamp(t / DUR), 262), 3, fill=TEAL, alpha=0.9)
 
 # ---------- rumus (matplotlib mathtext, fontset Computer Modern) ----------
-# Cadangan sesuai routine-prompt: latex + dvipng tidak tersedia di komputer awan ini (19 Des 2026).
+# Cadangan bila latex + dvipng tidak tersedia. Untuk LaTeX sungguhan lihat referensi/visual-dan-render.md.
 import hashlib
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as _plt

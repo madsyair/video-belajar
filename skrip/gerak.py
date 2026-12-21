@@ -1,9 +1,11 @@
-"""Gerbang animasi (otomatis): EP=epNNN python3 harness/gerak.py VIDEO
+"""Gerbang animasi (otomatis): EP=epNNN python3 skrip/gerak.py VIDEO
 Ambil 4 fps di area isi (y 270-1255, x 70-930; takarir di bawahnya tidak dihitung).
 Layar dianggap 'diam' bila piksel yang berubah jelas (> 40) kurang dari 0,15% antara dua cuplikan berturut.
 Laporkan bentang diam terpanjang (batas: 4 detik) dan jumlah perubahan per 10 detik."""
 import os, sys, json, subprocess, numpy as np
-EP = os.environ["EP"]; D = f"/home/user/kosta/{EP}"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import konfig as K
+EP, D = K.folder_ep()
 FPS = 4; W, H = 1080, 1920
 raw = subprocess.run(["ffmpeg", "-v", "quiet", "-i", sys.argv[1], "-vf", f"fps={FPS},format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
 fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W)[:, 270:1255, 70:930].astype(np.int16)

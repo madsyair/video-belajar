@@ -1,15 +1,17 @@
-"""Gerbang musik: EP=epNNN python3 harness/gerbang_musik.py
+"""Gerbang musik: EP=epNNN python3 skrip/gerbang_musik.py
 Cek: (1) kedua file -14 LUFS (+-1) dan true peak <= -1 dBTP; (2) selisih suara vs musik saat bicara >= 15 dB;
 (3) musik terdengar di jeda (tidak hilang total); ASR versi bermusik dicek terpisah lewat asr_render.py + gate3.py."""
-import json, os, re, subprocess, numpy as np
+import json, os, re, subprocess, sys, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import konfig as K
 from scipy.io import wavfile
-EP = os.environ["EP"]; D = f"/home/user/kosta/{EP}"
+EP, D = K.folder_ep()
 def lufs(f):
     o = subprocess.run(["ffmpeg", "-nostats", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
     I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", o)[-1]); tp = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", o)[-1])
     return I, tp
 hasil = {}; ok = True
-for nama in (f"kosta-{EP}-musik.mp4", f"kosta-{EP}.mp4"):
+for nama in (K.nama_video(EP, True), K.nama_video(EP)):
     I, tp = lufs(f"{D}/{nama}"); lulus = abs(I + 14) <= 1 and tp <= -1.0
     hasil[nama] = {"LUFS": I, "true_peak_dBTP": tp, "lulus": lulus}; ok &= lulus
 sr, m = wavfile.read(D + "/rev/stem-musik.wav"); _, v = wavfile.read(D + "/rev/stem-suara.wav")
@@ -19,6 +21,7 @@ def db(x): return 10 * np.log10(np.mean(x ** 2) + 1e-12)
 sel, jeda = [], []
 for l in tl["lines"]:
     a, b = int(l["start"] * sr), min(n, int(l["end"] * sr))
+    if b - a < sr * 0.05: raise SystemExit(f"stem lebih pendek dari timeline ({n/sr:.1f} dtk): jalankan ulang mux.py")
     sel.append(db(v[a:b]) - db(m[a:b]))
 for l0, l1 in zip(tl["lines"], tl["lines"][1:]):
     a, b = int(l0["end"] * sr), int(l1["start"] * sr)

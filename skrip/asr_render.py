@@ -1,8 +1,9 @@
 """ASR per baris pada audio video jadi (EP=epNNN, argumen: file mp4)"""
-import json, os, sys, subprocess, numpy as np, sherpa_onnx
-EP = os.environ["EP"]; D = f"/home/user/kosta/{EP}"
-M = "/home/user/asr/sherpa-onnx-whisper-small/small-"
-rec = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=M+"encoder.int8.onnx", decoder=M+"decoder.int8.onnx", tokens=M+"tokens.txt", language="id", task="transcribe", num_threads=4)
+import json, os, sys, subprocess, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import konfig as K
+EP, D = K.folder_ep()
+rec = K.pengenal_asr()
 raw = subprocess.run(["ffmpeg","-v","quiet","-i",sys.argv[1],"-f","s16le","-ac","1","-ar","16000","-"],capture_output=True).stdout
 y = np.frombuffer(raw, np.int16).astype(np.float32)/32768
 tl = json.load(open(D + "/timeline.json")); meta = json.load(open(D + "/tts/meta.json"))

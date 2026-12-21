@@ -1,14 +1,21 @@
-# Render video horizontal selingan s02 KOSTA (1920x1080, 30 fps), Pillow + ffmpeg.
+# Contoh perender video panjang mendatar (1920x1080, 30 fps), Pillow + ffmpeg: PJ=folder python3 contoh/panjang/render.py
+# Salin ke PJ/sumber/ bersama naskah.py, lalu ubah adegan (SCENES) untuk video Anda. Butuh PJ/timeline.json (skrip/panjang/timeline.py).
+# Keluaran PJ/render/video-bisu.mp4; "frames t1 t2 ..." membuat cuplikan PNG untuk lembar periksa.
 import json, sys, os, re, math, subprocess
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFont
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+for _p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "skrip"), os.environ.get("VB_SKRIP", "")):
+    if _p: sys.path.insert(0, _p)
+import konfig as KF
+PJ = KF.folder_panjang(); sys.path.insert(0, PJ)
 from naskah import KODE
 
 W, H, FPS = 1920, 1080, 30
-LOGO_BG = Image.open("/home/user/s02/aset/logo-a.png").convert("RGB").getpixel((3, 3))
-TL = json.load(open("/home/user/s02/timeline.json"))
-OUT = "/home/user/s02/render"; os.makedirs(OUT, exist_ok=True)
+LOGO_P = KF.LOGO if KF.LOGO and os.path.exists(KF.LOGO) else None
+LOGO_BG = Image.open(LOGO_P).convert("RGB").getpixel((3, 3)) if LOGO_P else (18, 20, 27)
+TL = json.load(open(os.path.join(PJ, "timeline.json")))
+OUT = os.path.join(PJ, "render"); os.makedirs(OUT, exist_ok=True)
 BG = LOGO_BG; PANEL = (27, 33, 44); PANEL2 = (36, 44, 58)
 TEAL = (68, 200, 180); YEL = (255, 184, 77); CORAL = (255, 107, 94); WHITE = (238, 241, 245); GREY = (140, 150, 165)
 FD = "/usr/share/fonts/opentype/inter/"
@@ -22,7 +29,7 @@ FI = lambda s: F(FD + "Inter-MediumItalic.otf", s)
 FMONO = lambda s: F("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", s)
 FMONOB = lambda s: F("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", s)
 FSERIFI = lambda s: F("/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf", s)
-LOGO = Image.open("/home/user/s02/aset/logo-a.png").convert("RGB")
+LOGO = Image.open(LOGO_P).convert("RGB") if LOGO_P else Image.new("RGB", (64, 64), (64, 200, 180))
 ITAL = {"dixit", "algorizmi", "algorismus", "arithmos", "algorithm", "al-jabr", "list"}
 
 def ease(x): x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
@@ -57,8 +64,8 @@ def base():
     for x in range(0, W, 60): d.line([(x, 0), (x, H)], fill=(21, 26, 34))
     for y in range(0, H, 60): d.line([(0, y), (W, y)], fill=(21, 26, 34))
     lg = LOGO.resize((64, 64)); im.paste(lg, (48, 30))
-    d.text((128, 40), "KOSTA", font=FT(34), fill=WHITE)
-    d.text((248, 47), "Selingan Sabtu", font=FM(26), fill=TEAL)
+    d.text((128, 40), KF.NAMA, font=FT(34), fill=WHITE)
+    d.text((128 + FT(34).getlength(KF.NAMA) + 24, 47), KF.LABEL_PANJANG, font=FM(26), fill=TEAL)
     d.text((W - 48, 47), "Al-Khawarizmi dan kata \u201calgoritma\u201d", font=FM(24), fill=GREY, anchor="ra")
     return im
 BASE = base()
@@ -130,7 +137,7 @@ def sc_judul(im, d, t, seg):
     a = appear(t, seg["start"])
     ctext(d, (960, 300), "Al-Khawarizmi", FT(110), mix(WHITE, a))
     ctext(d, (960, 420), "dari nama seorang ilmuwan lahir kata \u201calgoritma\u201d", FM(52), mix(YEL, a))
-    b = appear(t, when(seg, "Di selingan"))
+    b = appear(t, when(seg, "Di video panjang"))
     for i, (lab, col) in enumerate([("1  Cerita", TEAL), ("2  Bedah dengan kode", CORAL)]):
         rbox(d, (470 + i * 520, 580, 930 + i * 520, 680), mix(PANEL, b), r=30, outline=mix(col, b), width=3)
         ctext(d, (700 + i * 520, 630), lab, FS(40), mix(col, b))
@@ -454,7 +461,7 @@ def sc_penutup(im, d, t, seg):
     ctext(d, (960, 755), "Ceres yang hilang dan lahirnya kuadrat terkecil", FS(40), mix(WHITE, e))
 
 def outro(im, d, t):
-    return False  # penutup animasi KOSTA ditempel terpisah (19 Des)
+    return False  # penutup animasi kanal ditempel terpisah (merek.py --mendatar); hapus baris ini untuk penutup bawaan
     t0 = TL["total"] - TL["outro"] + 0.3; a = appear(t, t0)
     if a <= 0: return False
     d.rectangle((0, 110, W, H), fill=BG)
@@ -462,8 +469,8 @@ def outro(im, d, t):
     if a < 1:
         lg = Image.blend(Image.new("RGB", lg.size, BG), lg, a)
     im.paste(lg, (810, 240))
-    ctext(d, (960, 640), "KOSTA \u00b7 Belajar Koding dan Statistik", FT(52), mix(WHITE, a))
-    ctext(d, (960, 720), "@ngajikosta  \u00b7  episode harian 21.00 WIB  \u00b7  selingan Sabtu 10.00 WIB", FM(34), mix(GREY, a))
+    ctext(d, (960, 640), f"{KF.NAMA} \u00b7 {KF.SLOGAN}", FT(52), mix(WHITE, a))
+    ctext(d, (960, 720), "  \u00b7  ".join(x for x in (KF.HANDLE, KF.JADWAL_PENDEK, KF.JADWAL_PANJANG) if x), FM(34), mix(GREY, a))
     return True
 
 SCENES = dict(kait=sc_kait, judul=sc_judul, kilas=sc_kilas, baghdad=sc_baghdad, tokoh=sc_tokoh, angka=sc_angka,

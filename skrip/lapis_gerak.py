@@ -2,9 +2,11 @@
 Lapisan transparan dari epNNN/gerak_tambah.py (fungsi extra(d, t)) ditumpuk ke video isi; audio disalin apa adanya."""
 import os, sys, math, subprocess
 from multiprocessing import Pool
-EP = os.environ["EP"]; D = f"/home/user/kosta/{EP}"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import konfig as K
+EP, D = K.folder_ep()
 sys.argv = ["lapis"]
-src = open("/home/user/kosta/lib/render.py").read().split("# ---------- adegan")[0]
+src = open(os.path.join(K.LIB, "render.py")).read().split("# ---------- adegan")[0]
 g = {"__name__": "lapis"}; exec(src, g)
 sc = open(D + "/scenes.py").read(); exec(sc.split("def scene_")[0], g)   # konstanta adegan (mis. CODEC)
 exec(open(D + "/gerak_tambah.py").read(), g)
@@ -21,7 +23,7 @@ if __name__ == "__main__":
     n = int(math.ceil(dur * FPS))
     ff = subprocess.Popen(["ffmpeg","-y","-v","error","-i",vid,"-f","rawvideo","-pix_fmt","rgba","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
         "-filter_complex","[0:v][1:v]overlay=0:0:eof_action=pass:format=auto[v]","-map","[v]","-map","0:a",
-        "-c:v","libx264","-preset","slow","-tune","animation","-crf",os.environ.get("CRF","28"),"-pix_fmt","yuv420p",
+        "-c:v","libx264","-preset","slow","-tune","animation","-crf",K.CRF,"-pix_fmt","yuv420p",
         "-c:a","copy","-movflags","+faststart",out], stdin=subprocess.PIPE)
     with Pool(4) as pool:
         for i, buf in enumerate(pool.imap(frame, range(n), chunksize=8)):

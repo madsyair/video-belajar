@@ -1,5 +1,9 @@
+"""Rakit narasi.wav + timeline.json dari potongan TTS: EP=epNNN python3 skrip/rakit_audio.py
+Jeda: 0,25 awal, 0,45 antarsegmen, 0,34 setelah tanya, 0,20 antarkalimat; JEDA di naskah.py menimpa per kalimat; PAD_AKHIR."""
 import json, subprocess, numpy as np, wave, re, os, sys
-EP = os.environ["EP"]; D = f"/home/user/kosta/{EP}"; sys.path.insert(0, D)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import konfig as K
+EP, D = K.folder_ep(); sys.path.insert(0, D)
 import naskah
 JEDA = getattr(naskah, "JEDA", {})
 SR = 48000

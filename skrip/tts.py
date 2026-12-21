@@ -1,13 +1,16 @@
+"""TTS edge-tts per kalimat untuk video pendek: EP=epNNN python3 skrip/tts.py [ID_KALIMAT ...]
+Membaca SEGMEN dari epNNN/naskah.py (markup {tampil|lafal}); keluaran epNNN/tts/<seg>_<i>.mp3 + meta.json
+(berisi WordBoundary untuk takarir karaoke). Dengan argumen ID (mis. S3_02), hanya kalimat itu dan kalimat
+yang teks TTS-nya berubah yang dibuat ulang. Bisa juga diimpor (pisah, one) oleh ganti_baris.py."""
 import asyncio, json, os, re, sys
-sys.path.insert(0, os.path.dirname(__file__))
-EP = os.environ["EP"]; sys.path.insert(0, f"/home/user/kosta/{EP}")
-from naskah import SEGMEN
-import certifi
-certifi.where = lambda: os.path.expanduser('~/.ccr/ca-bundle.crt')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import konfig as K
+PROXY = K.siapkan_proxy()
 import edge_tts
-OUT = f"/home/user/kosta/{EP}/tts"; os.makedirs(OUT, exist_ok=True)
-PROXY = os.environ.get("HTTPS_PROXY")
+
 PAT = re.compile(r"\{([^|}]*)\|([^}]*)\}")
+
+
 def pisah(k):
     """-> teks layar, teks TTS, daftar (token_layar, jml_token_tts)"""
     disp, tts, peta = [], [], []
@@ -26,8 +29,10 @@ def pisah(k):
             raise ValueError(k)
         pos = m.end()
     return " ".join(disp), " ".join(tts), peta
+
+
 async def one(text, rate, pitch, path):
-    c = edge_tts.Communicate(text, "id-ID-ArdiNeural", rate=rate, pitch=pitch, proxy=PROXY, boundary="WordBoundary")
+    c = edge_tts.Communicate(text, K.SUARA, rate=rate, pitch=pitch, proxy=PROXY, boundary="WordBoundary")
     words = []
     with open(path, "wb") as f:
         async for ch in c.stream():
@@ -35,7 +40,12 @@ async def one(text, rate, pitch, path):
             elif ch["type"] == "WordBoundary":
                 words.append({"t": ch["offset"]/1e7, "d": ch["duration"]/1e7, "w": ch["text"]})
     return words
+
+
 async def main(only=None):
+    EP, D = K.folder_ep(); sys.path.insert(0, D)
+    from naskah import SEGMEN
+    OUT = os.path.join(D, "tts"); os.makedirs(OUT, exist_ok=True)
     old = {}
     if only and os.path.exists(f"{OUT}/meta.json"):
         old = {(m["seg"], m["i"]): m for m in json.load(open(f"{OUT}/meta.json"))}
@@ -56,4 +66,7 @@ async def main(only=None):
             meta.append({"seg": sid, "i": i, "disp": disp, "tts": tts, "peta": peta, "file": p, "words": w, "rate": rate})
             json.dump(meta, open(f"{OUT}/meta.part.json", "w"), ensure_ascii=False)
     json.dump(meta, open(f"{OUT}/meta.json", "w"), ensure_ascii=False, indent=1)
-asyncio.run(main(sys.argv[1:] or None))
+
+
+if __name__ == "__main__":
+    asyncio.run(main(sys.argv[1:] or None))
