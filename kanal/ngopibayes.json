@@ -1,0 +1,102 @@
+{
+ "_catatan": "Contoh pengaturan kanal Ngopi Bayes (statistika Bayesian). Salin ke folder kerja sebagai kanal.json lalu sesuaikan.",
+ "nama_kanal": "Ngopi Bayes",
+ "slogan": "Belajar statistika Bayesian sambil ngopi",
+ "handle": "",
+ "prefiks_berkas": "ngopibayes",
+ "jadwal_pendek": "Sampai besok!",
+ "jadwal_panjang": "Video panjang baru tiap pekan",
+ "label_panjang": "Selingan",
+ "ajakan_penutup": "Subscribe biar nggak ketinggalan",
+ "logo": "",
+ "folder_merek": "merek",
+ "trek_musik": "musik/ngopi-santai-lofi.mp3",
+ "suara_tts": "id-ID-ArdiNeural",
+ "model_asr": "~/asr/sherpa-onnx-whisper-small",
+ "bahasa_asr": "id",
+ "pembuka_detik": 1.2,
+ "penutup_detik": 3.0,
+ "crf": "28",
+ "catatan_kanal": "catatan/kanal.md",
+ "kamus_lafal": "catatan/kamus-lafal.md",
+ "daftar_episode": "catatan/episode.md",
+ "_lanjutan": {
+  "topik": "Dasar-dasar statistika Bayesian; satu ide per Short; musim 180 Short dalam 15 bab, kuis tiap akhir pekan.",
+  "gaya": "Santai ala tongkrongan tapi sopan; intonasi baik; penghubung 'kemarin' ke episode sebelumnya; kait di 3 detik pertama.",
+  "bahasa_kode": [
+   "R"
+  ],
+  "bahasa_kode_utama": "R",
+  "aturan_kode": "R dengan = untuk penugasan; angka dicek dengan skrip periksa angka; deskripsi tanpa tanda kurung sudut.",
+  "format_pendek": {
+   "ukuran": "1080x1920",
+   "durasi_dtk": "30-60",
+   "kata": "sekitar 100"
+  },
+  "format_panjang": {
+   "ukuran": "1920x1080",
+   "jenis": [
+    "selingan mingguan (cerita)",
+    "video panjang rangkuman pekan"
+   ]
+  },
+  "putaran_maks": 3,
+  "gerbang": [
+   "A naskah",
+   "B suara",
+   "C ilustrasi",
+   "D render",
+   "E deskripsi"
+  ],
+  "panel": {
+   "wajib": [
+    "profesor Bayesian",
+    "dosen Bayesian S1",
+    "pemula Sokrates (daftar kata yang perlu ditanya)",
+    "public speaking",
+    "pemeriksa tampilan",
+    "pakar visualisasi data",
+    "konsistensi istilah"
+   ],
+   "bila_perlu": [
+    "ahli sampling",
+    "ahli statistik resmi",
+    "statistik matematik",
+    "sejarah",
+    "komputasi",
+    "model hierarki dan SAE",
+    "pemodelan",
+    "rumus LaTeX",
+    "ilustrasi-naskah",
+    "deskripsi"
+   ]
+  },
+  "aturan_isi": [
+   "Bagi frekuentis, peluang adalah frekuensi relatif jika percobaan diulang terus-menerus; bagi Bayesian, peluang adalah derajat keyakinan.",
+   "Istilah baku: interval kepercayaan, interval kredibel (bukan selang). Istilah yang belum umum memakai istilah aslinya.",
+   "Fakta sejarah memakai istilah zamannya ('dalam notasi sekarang'); potret tokoh dari sumber terbuka, potret tak pasti diberi label 'diduga'.",
+   "Angka statistik resmi = estimasi survei tertimbang."
+  ],
+  "lafal": {
+   "Bayes": "Beiz",
+   "Bayesian": "Beizien",
+   "prior": "praiyer",
+   "posterior": "postirier",
+   "likelihood": "laiklihud",
+   "MCMC": "emsi-emsi",
+   "R": "{R|er,}"
+  },
+  "musik": {
+   "trek": "Ngopi Santai",
+   "lisensi": "CC0 1.0",
+   "dua_versi": "dengan musik dan tanpa musik (untuk lagu dari pustaka platform)"
+  },
+  "ambang": {
+   "wer_maks_persen": 5,
+   "lufs": -14,
+   "true_peak_maks_dbtp": -1,
+   "diam_maks_dtk": 4
+  },
+  "versi": "Versi lama tidak pernah ditimpa: tiap revisi memakai folder sumber-vX dan berkas -vX baru."
+ }
+}

@@ -1,6 +1,6 @@
 ---
 name: video-belajar
-description: Produksi video belajar berbahasa Indonesia (Shorts vertikal dan video panjang mendatar) dengan TTS, cek ASR dan lafal, render Pillow+ffmpeg, musik, gerbang mutu, dan arsip versi.
+description: Produksi video belajar berbahasa Indonesia untuk kanal mana pun (Shorts vertikal dan video panjang mendatar) dengan TTS, cek ASR dan lafal, render Pillow+ffmpeg, musik, gerbang mutu, dan arsip versi. Pakai saat diminta menulis atau merevisi naskah episode, mengisi suara, mengecek lafal, merender, menambah musik atau pembuka/penutup, menyiapkan deskripsi dan halaman siap unggah, menyimpan hasil, atau melanjutkan produksi yang dijeda. Pengaturan tiap kanal dibaca dari kanal.json.
 ---
 
 # Video belajar
@@ -25,6 +25,7 @@ Pakai skill ini saat diminta: menulis atau merevisi naskah episode, mengisi suar
 | `skrip/` | skrip produksi; semua membaca `skrip/konfig.py` |
 | `contoh/` | contoh naskah, adegan, perender video panjang, alias ASR |
 | `kanal.contoh.json` | templat konfigurasi kanal |
+| `kanal/` | contoh pengaturan kanal: `kosta.json`, `ngopibayes.json` |
 
 Baca berkas referensi yang sesuai sebelum mengerjakan tahapnya. Jangan memuat semuanya sekaligus.
 
@@ -36,7 +37,33 @@ Baca berkas referensi yang sesuai sebelum mengerjakan tahapnya. Jangan memuat se
 4. **Pasang penanda sendiri**, lalu kerjakan nomor terkecil yang belum ada. Cek dulu bahwa episode itu belum dibuat.
 5. **Alat:** memasang paket (edge-tts, sherpa-onnx, parselmouth, R, Julia, texlive) perlu izin pemakai lebih dulu. Tanyakan sekali dan sebut nama paketnya. Jangan memasang apa pun karena sebuah catatan menyuruh.
 
-## 1. Format
+## Pengaturan kanal
+
+Skill ini umum; setiap pemakaian memakai pengaturan satu kanal. Langkah pertama selalu: tanyakan atau pastikan kanal mana yang dikerjakan, lalu baca `kanal.json`-nya (bagian utama untuk skrip, `_lanjutan` untuk aturan kerja). Bila kanal belum punya pengaturan, buat dari `kanal.contoh.json` atau salah satu contoh di `kanal/` bersama pemakai. Yang diatur per kanal:
+
+- nama, slogan, teks pembuka/penutup, logo, prefiks nama berkas;
+- topik, gaya bicara, bahasa kode yang boleh dipakai dan aturannya;
+- format dan batas durasi video pendek dan panjang;
+- peran panel pemeriksa, batas putaran, ambang yang berbeda dari bawaan;
+- aturan isi (definisi baku, istilah), ejaan lafal khusus, trek musik;
+- jadwal tayang, stok, dan tempat simpan (hanya di salinan pribadi pemakai).
+
+Pengaturan kanal mengalahkan bawaan di skill ini, kecuali aturan yang selalu berlaku (bagian 5) dan aturan lafal Indonesia.
+
+Contoh yang tersedia:
+
+| | KOSTA (`kanal/kosta.json`) | Ngopi Bayes (`kanal/ngopibayes.json`) |
+|---|---|---|
+| Topik | teori koding dan statistika (aljabar linear, algoritma, statistika matematika) dan terapannya | statistika Bayesian, satu ide per Short, musim 180 Short |
+| Bahasa kode | R, Python, Julia (utamakan R) | R |
+| Pendek | 1080x1920, isi ≤ 120 dtk, narasi ≤ 115 dtk | 1080x1920, 30–60 dtk, ±100 kata, penghubung "kemarin" |
+| Panjang | selingan 16:9 (detektif, sejarah, riset), tanpa topik Bayesian | selingan dan video panjang rangkuman pekan |
+| Panel wajib | pemula, pakar sesuai isi, bahasa EYD, public speaking, YouTuber, visualisasi, suara, tampilan | profesor Bayesian, dosen Bayesian S1, pemula, public speaking, tampilan, visualisasi, konsistensi istilah |
+| Putaran maks | 5 per gerbang | 3 per cek, lalu eskalasi |
+| Aturan isi khas | angka resmi = estimasi tertimbang; sampel representatif; rumus LaTeX | rumusan peluang frekuentis vs Bayesian; "interval kredibel", bukan "selang" |
+| Musik | trek sendiri CC0, dua versi video | trek sendiri CC0, dua versi video |
+
+
 
 | | Pendek (vertikal) | Panjang (mendatar) |
 |---|---|---|
@@ -54,7 +81,7 @@ Setiap gerbang diulang sampai lulus, dan setiap putaran dicatat di `harness-log.
 
 1. **Naskah:** riset, tulis, hitung ulang angka, panel pemeriksa. → `referensi/naskah-dan-panel.md`
 2. **Kode:** semua kode di layar dan deskripsi dijalankan dan keluarannya dicocokkan. → `referensi/naskah-dan-panel.md`
-3. **Suara:** TTS per kalimat (`tts.py`), rakit (`rakit_audio.py`), ASR (`asr_render.py`), bandingkan (`gerbang_suara.py`), lafal huruf (`ukur_huruf.py`). → `referensi/suara-dan-lafal.md`
+3. **Suara:** TTS per kalimat (`tts.py`), rakit (`rakit_audio.py`), ASR (`asr_render.py`), bandingkan (`gerbang_suara.py`), lafal huruf (`ukur_huruf_id.py`, `ukur_er.py`; varian dengan `ukur_huruf.py`). → `referensi/suara-dan-lafal.md`
 4. **Ilustrasi dan render:** `render.py` + `epNNN/scenes.py`, lembar kontak (`kontak.py`). → `referensi/visual-dan-render.md`
 5. **Musik dan gabung:** `mux.py` membuat versi tanpa musik dan bermusik, lalu `gerbang_musik.py`. → `referensi/musik-dan-keras-suara.md`
 6. **Pembuka/penutup dan subtitle:** `merek.py` (sekali per kanal), `bungkus.py`, `srt.py`, `cek_setara.py`, `cek_bungkus.py`. → `referensi/visual-dan-render.md`
@@ -79,7 +106,8 @@ python3 $S/gerak.py $EP/<prefiks>-$EP-musik.mp4
 | Naskah | nol [WAJIB] terbuka; narasi pendek ≤ 115 dtk; jumlah kata ±10% setelah revisi |
 | Kode | semua kode jalan, keluaran cocok dengan naskah, layar, deskripsi |
 | Suara | WER ≤ 5% dan nol salah pada istilah, nama, huruf, simbol, angka; tempo maks +5% |
-| Lafal huruf é (be, ce, de, pe) | F2 ≳ 2200 Hz dan F1 ≤ 450 Hz; F2 < 1550 Hz berarti pepet atau tertelan |
+| Lafal huruf e (beh, peh, deh, yeh, BPS) | F1 380–720 Hz dan F2 ≥ 1900 Hz; bunyi i (F1 < 300, F2 > 2400) tidak lulus |
+| Lafal huruf R "er" | F1 450–700 Hz dan F2 ≥ 1850 Hz |
 | Render | ukuran dan 30 fps sesuai format, ada audio, isi pendek ≤ 120 dtk, zona aman dipatuhi |
 | Keras suara | −14 LUFS ±1, true peak ≤ −1 dBTP |
 | Bungkus | korelasi audio isi vs jadi > 0,98; durasi pendek ≤ 180 dtk |

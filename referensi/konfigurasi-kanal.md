@@ -28,6 +28,23 @@ Variabel lain: `VB_KERJA` (folder kerja, bawaan folder saat ini), `VB_KANAL` (ja
 
 Kunci `catatan_kanal`, `kamus_lafal`, `daftar_episode` tidak dibaca skrip. Kunci itu menunjuk catatan yang harus dibaca Claude sebelum bekerja.
 
+## Kunci lanjutan (`_lanjutan`)
+
+Bagian `_lanjutan` di `kanal.json` tidak dibaca skrip. Bagian ini dibaca Claude sebelum bekerja dan mengalahkan bawaan skill:
+
+| Kunci | Isi |
+|---|---|
+| `topik`, `gaya` | tema kanal dan gaya bicara |
+| `bahasa_kode`, `bahasa_kode_utama`, `aturan_kode` | bahasa kode yang boleh dipakai dan aturannya (mis. R memakai `=`) |
+| `format_pendek`, `format_panjang` | ukuran, batas durasi, bentuk video panjang |
+| `putaran_maks`, `gerbang` | batas putaran per gerbang dan nama gerbang kanal |
+| `panel` | peran pemeriksa wajib dan peran bila perlu |
+| `aturan_isi` | rumusan definisi, istilah baku, larangan |
+| `lafal` | ejaan TTS khusus kanal (melengkapi kamus lafal) |
+| `musik`, `ambang` | trek dan ambang yang berbeda dari bawaan |
+
+Contoh lengkap: `kanal/kosta.json` (koding dan statistik, R/Python/Julia) dan `kanal/ngopibayes.json` (statistika Bayesian, R). Jadwal tayang, tempat simpan, dan data pribadi lain ditulis di salinan `kanal.json` milik pemakai, tidak di repositori.
+
 ## Catatan kanal yang disiapkan pemakai
 
 Minta pemakai menyediakan (atau susun bersama dari keterangannya) dan simpan di folder kerja:

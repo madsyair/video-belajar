@@ -18,5 +18,38 @@
   "crf": "28",
   "catatan_kanal": "catatan/kanal.md",
   "kamus_lafal": "catatan/kamus-lafal.md",
-  "daftar_episode": "catatan/episode.md"
+  "daftar_episode": "catatan/episode.md",
+  "_lanjutan": {
+    "topik": "",
+    "gaya": "",
+    "bahasa_kode": [],
+    "bahasa_kode_utama": "",
+    "aturan_kode": "",
+    "format_pendek": {
+      "ukuran": "1080x1920",
+      "isi_maks_dtk": 120,
+      "narasi_maks_dtk": 115
+    },
+    "format_panjang": {
+      "ukuran": "1920x1080",
+      "durasi": ""
+    },
+    "putaran_maks": 5,
+    "panel": {
+      "wajib": [],
+      "bila_perlu": []
+    },
+    "aturan_isi": [],
+    "lafal": {},
+    "musik": {
+      "trek": "",
+      "lisensi": ""
+    },
+    "ambang": {
+      "wer_maks_persen": 5,
+      "lufs": -14,
+      "true_peak_maks_dbtp": -1,
+      "diam_maks_dtk": 4
+    }
+  }
 }

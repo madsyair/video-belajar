@@ -1,0 +1,93 @@
+{
+ "_catatan": "Contoh pengaturan kanal KOSTA (koding dan statistik). Salin ke folder kerja sebagai kanal.json lalu sesuaikan. Kunci di atas garis _lanjutan dibaca skrip; kunci _lanjutan dibaca Claude.",
+ "nama_kanal": "KOSTA",
+ "slogan": "Belajar Koding dan Statistik",
+ "handle": "",
+ "prefiks_berkas": "kosta",
+ "jadwal_pendek": "Sampai besok!",
+ "jadwal_panjang": "Selingan baru tiap pekan",
+ "label_panjang": "Selingan",
+ "ajakan_penutup": "Subscribe biar nggak ketinggalan",
+ "logo": "",
+ "folder_merek": "merek",
+ "trek_musik": "musik/kosta-baris-demi-baris.mp3",
+ "suara_tts": "id-ID-ArdiNeural",
+ "model_asr": "~/asr/sherpa-onnx-whisper-small",
+ "bahasa_asr": "id",
+ "pembuka_detik": 1.2,
+ "penutup_detik": 3.0,
+ "crf": "28",
+ "catatan_kanal": "catatan/kanal.md",
+ "kamus_lafal": "catatan/kamus-lafal.md",
+ "daftar_episode": "catatan/episode.md",
+ "_lanjutan": {
+  "topik": "Teori yang mendasari koding dan statistika (aljabar linear, algoritma, statistika matematika) beserta terapannya; tiap teori satu seri; mulai dari dasar dan filosofinya (5W1H).",
+  "gaya": "Santai ala tongkrongan tapi sopan; kait di 3 detik pertama; penjelasan gaya Feynman dan pertanyaan Sokrates; penutup memancing komentar.",
+  "bahasa_kode": [
+   "R",
+   "Python",
+   "Julia"
+  ],
+  "bahasa_kode_utama": "R",
+  "aturan_kode": "Kode di layar dan deskripsi dijalankan. Deskripsi memuat kode R episode itu dengan = untuk penugasan, tanpa tanda lebih kecil dan lebih besar.",
+  "format_pendek": {
+   "ukuran": "1080x1920",
+   "isi_maks_dtk": 120,
+   "narasi_maks_dtk": 115
+  },
+  "format_panjang": {
+   "ukuran": "1920x1080",
+   "durasi": "5-8 menit (boleh lebih atas persetujuan pemilik kanal)",
+   "bentuk": [
+    "cerita detektif (data janggal atau bug)",
+    "kisah sejarah statistika dan komputasi",
+    "cerita riset atau data"
+   ],
+   "aturan": "Hanya memakai konsep dari episode yang sudah tayang; tanpa topik Bayesian (rujuk ke kanal Bayesian); judul maks 70 karakter."
+  },
+  "putaran_maks": 5,
+  "panel": {
+   "wajib": [
+    "pemula Sokrates",
+    "panel pakar sesuai isi (3-5)",
+    "agen bahasa EYD",
+    "public speaking",
+    "YouTuber",
+    "pakar visualisasi",
+    "peninjau suara",
+    "pemeriksa tampilan"
+   ],
+   "bila_perlu": [
+    "ahli sampling survei",
+    "ahli statistik resmi (angka survei)",
+    "profesor matematika",
+    "profesor statistik",
+    "profesor pemrograman",
+    "praktisi R/Python/Julia",
+    "pakar sejarah (video panjang)"
+   ]
+  },
+  "aturan_isi": [
+   "Angka statistik resmi = estimasi survei tertimbang sesuai rancangan sampel, bukan rata-rata biasa.",
+   "Jangan menyiratkan acak sederhana satu-satunya teknik sampling; kuncinya sampel representatif.",
+   "Rumus dirender LaTeX sungguhan."
+  ],
+  "lafal": {
+   "R": "{R|er,}",
+   "Python": "{Python|paithon}",
+   "BPS": "{BPS|beh, peh, es}"
+  },
+  "musik": {
+   "trek": "Baris demi Baris",
+   "lisensi": "CC0 1.0",
+   "selisih_min_db": 15
+  },
+  "ambang": {
+   "wer_maks_persen": 5,
+   "lufs": -14,
+   "true_peak_maks_dbtp": -1,
+   "diam_maks_dtk": 4
+  },
+  "takarir": "Tertanam di video; berkas SRT tidak diunggah ke platform."
+ }
+}

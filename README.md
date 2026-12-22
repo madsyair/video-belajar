@@ -12,6 +12,7 @@ daftar episode, kamus lafal) disimpan di `kanal.json` dan catatan kanal di folde
 ```
 SKILL.md              kapan skill dipakai, alur produksi, ringkasan ambang lulus
 kanal.contoh.json     templat konfigurasi kanal
+kanal/                contoh pengaturan kanal (kosta.json, ngopibayes.json)
 referensi/            rincian tiap tahap
   konfigurasi-kanal.md    kunci kanal.json, catatan kanal, struktur folder kerja
   naskah-dan-panel.md     gerbang naskah dan kode, aturan isi, protokol pemeriksa Sokrates
@@ -64,6 +65,7 @@ python3 $S/gerbang_musik.py          # cek keras suara dan selisih suara-musik
 python3 $S/bungkus.py                # pasang pembuka dan penutup
 python3 $S/srt.py                    # SRT dari potongan subtitle yang sama
 python3 $S/asr_render.py $EP/<prefiks>-$EP.mp4 && python3 $S/gerbang_suara.py   # cek ucapan dengan ASR
+python3 $S/ukur_huruf_id.py && python3 $S/ukur_er.py                 # lafal huruf dan singkatan (beh, peh, BPS, er)
 python3 $S/gerak.py $EP/<prefiks>-$EP-musik.mp4                                 # cek layar diam
 ```
 
