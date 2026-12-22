@@ -11,6 +11,7 @@
 4. **Hitung ulang semua angka** dengan R, Python, atau Julia, dan simpan skripnya (mis. `sumber/data.R`).
 5. **Panel pemeriksa** dijalankan sebagai subagen paralel dengan brief dari `referensi/brief-panel.md`. Peran wajib:
    - pemula (lulusan SMA): mendaftar tiap kata atau frasa yang perlu ditanya maksudnya;
+   - pemeriksa konsep dan definisi sesuai rujukan: setiap konsep, definisi, istilah, notasi, dan rumus di naskah, layar, dan deskripsi dicocokkan dengan rujukan tepercaya (buku teks standar, artikel ilmiah atau ulasan bertelaah, dokumentasi resmi bahasa atau paket; KBBI dan glosarium resmi untuk istilah). Rujukan yang dipakai dicatat (penulis, judul, tahun, bab atau halaman, atau URL resmi). WAJIB bila definisi menyimpang dari rujukan, rumus atau notasi tidak cocok, atau klaim tidak bisa dirujuk;
    - 3–5 pakar sesuai isi: teori, definisi, kebenaran angka (hitung ulang);
    - agen bahasa (EYD V, KBBI);
    - public speaking (ritme untuk TTS, kalimat terlalu panjang, jeda);
@@ -28,6 +29,16 @@
 - Video bercerita: korban disampaikan dengan hormat tanpa gambar korban, perang dibahas netral, sisi gelap tokoh disebut jujur dan singkat, data rekaan diberi label.
 - Aturan isi khusus kanal (istilah baku, rumusan definisi) dari catatan kanal.
 
+### Pemeriksa konsep dan definisi (wajib di semua kanal)
+
+- Buat daftar semua konsep, definisi, istilah, notasi, rumus, dan klaim teori di naskah, teks layar, dan deskripsi.
+- Untuk tiap butir, cari rumusannya di rujukan tepercaya: buku teks standar di bidangnya, artikel ilmiah atau ulasan bertelaah, dokumentasi resmi bahasa atau paket (untuk fungsi dan perilaku kode), serta KBBI, glosarium, atau padanan istilah resmi untuk istilah. Ensiklopedia daring dan blog hanya untuk mencari rujukan, bukan sebagai rujukan akhir.
+- Bandingkan dengan naskah: penyederhanaan boleh asal tidak mengubah makna; syarat penting (asumsi, batas berlaku, kasus khusus) tidak boleh hilang; notasi sama dengan rujukan atau dijelaskan bedanya.
+- Label: WAJIB bila definisi menyimpang, rumus atau notasi salah, syarat penting hilang sehingga penonton bisa keliru, atau butir tidak bisa dirujuk sama sekali (ganti kalimatnya atau tulis sebagai pendapat, contoh, atau ilustrasi). SARAN bila benar tetapi bisa lebih tepat. LOLOS bila cocok.
+- Catat semua rujukan di laporan (penulis, judul, tahun, bab atau halaman, atau URL resmi) dan salin daftar rujukan inti ke `narasi-final.md`. Rujukan yang relevan untuk penonton boleh dicantumkan di deskripsi.
+- Pemeriksa ini juga dipakai di gerbang ilustrasi (rumus dan label di layar) dan gerbang deskripsi.
+- Rujukan yang tidak benar-benar dibaca tidak boleh dicantumkan. Bila rujukan tidak terjangkau, katakan begitu dan beri PERIKSA, bukan LOLOS.
+
 ## Gerbang kode
 
 - Semua kode di layar dan di deskripsi dijalankan; keluarannya dicocokkan dengan naskah, layar, dan deskripsi.
@@ -37,7 +48,7 @@
 
 ## Protokol pemeriksa Sokrates
 
-Setiap pemeriksa membaca semua bahan, mengajukan 4–8 pertanyaan yang menunjuk kalimat, angka, atau bingkai tertentu (asumsi, definisi, bukti, akibat, sudut pandang lain), menjawabnya dari bahan, memberi label, dan memberi perbaikan konkret beserta dampaknya (TTS ulang, render ulang, atau deskripsi saja). Putaran ulang hanya menilai apakah revisi menutup pertanyaan lama tanpa membuka yang baru. Selera pribadi bukan WAJIB.
+Setiap pemeriksa membaca semua bahan, mengajukan 4–8 pertanyaan yang menunjuk kalimat, angka, atau bingkai tertentu (asumsi, definisi, bukti, akibat, sudut pandang lain), menjawabnya dari bahan (dan dari rujukan tepercaya bila menyangkut konsep, definisi, atau fakta, dengan rujukan dicatat), memberi label, dan memberi perbaikan konkret beserta dampaknya (TTS ulang, render ulang, atau deskripsi saja). Putaran ulang hanya menilai apakah revisi menutup pertanyaan lama tanpa membuka yang baru. Selera pribadi bukan WAJIB.
 
 ```
 PERAN: ...

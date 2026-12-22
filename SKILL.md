@@ -44,7 +44,7 @@ Skill ini umum; setiap pemakaian memakai pengaturan satu kanal. Langkah pertama 
 - nama, slogan, teks pembuka/penutup, logo, prefiks nama berkas;
 - topik, gaya bicara, bahasa kode yang boleh dipakai dan aturannya;
 - format dan batas durasi video pendek dan panjang;
-- peran panel pemeriksa, batas putaran, ambang yang berbeda dari bawaan;
+- peran panel pemeriksa tambahan (pemeriksa konsep dan definisi selalu ada), batas putaran, ambang yang berbeda dari bawaan;
 - aturan isi (definisi baku, istilah), ejaan lafal khusus, trek musik;
 - jadwal tayang, stok, dan tempat simpan (hanya di salinan pribadi pemakai).
 
@@ -58,7 +58,7 @@ Contoh yang tersedia:
 | Bahasa kode | R, Python, Julia (utamakan R) | R |
 | Pendek | 1080x1920, isi ≤ 120 dtk, narasi ≤ 115 dtk | 1080x1920, 30–60 dtk, ±100 kata, penghubung "kemarin" |
 | Panjang | selingan 16:9 (detektif, sejarah, riset), tanpa topik Bayesian | selingan dan video panjang rangkuman pekan |
-| Panel wajib | pemula, pakar sesuai isi, bahasa EYD, public speaking, YouTuber, visualisasi, suara, tampilan | profesor Bayesian, dosen Bayesian S1, pemula, public speaking, tampilan, visualisasi, konsistensi istilah |
+| Panel wajib (selain pemeriksa konsep dan definisi) | pemula, pakar sesuai isi, bahasa EYD, public speaking, YouTuber, visualisasi, suara, tampilan | profesor Bayesian, dosen Bayesian S1, pemula, public speaking, tampilan, visualisasi, konsistensi istilah |
 | Putaran maks | 5 per gerbang | 3 per cek, lalu eskalasi |
 | Aturan isi khas | angka resmi = estimasi tertimbang; sampel representatif; rumus LaTeX | rumusan peluang frekuentis vs Bayesian; "interval kredibel", bukan "selang" |
 | Musik | trek sendiri CC0, dua versi video | trek sendiri CC0, dua versi video |
@@ -79,7 +79,7 @@ Gaya bawaan: santai tapi sopan, penjelasan gaya Feynman, pertanyaan Sokrates, mu
 
 Setiap gerbang diulang sampai lulus, dan setiap putaran dicatat di `harness-log.md`. Temuan di tahap hilir mengembalikan kerja ke tahap sumbernya, lalu semua gerbang sesudahnya diulang. Bila batas putaran habis (bawaan 5 per gerbang), berhenti untuk episode itu dan laporkan temuan terakhir, yang sudah dicoba, dan pilihan tersisa. Untuk video yang sudah dikirim atau dijadwalkan, laporkan temuan dulu dan render ulang hanya setelah pemakai setuju.
 
-1. **Naskah:** riset, tulis, hitung ulang angka, panel pemeriksa. → `referensi/naskah-dan-panel.md`
+1. **Naskah:** riset, tulis, hitung ulang angka, panel pemeriksa. Panel selalu memuat **pemeriksa konsep dan definisi sesuai rujukan** (wajib di semua kanal): setiap konsep, definisi, istilah, notasi, dan rumus dicocokkan dengan buku teks standar, artikel ilmiah, dokumentasi resmi, atau KBBI/glosarium resmi, rujukannya dicatat, dan WAJIB bila menyimpang atau tidak bisa dirujuk. → `referensi/naskah-dan-panel.md`
 2. **Kode:** semua kode di layar dan deskripsi dijalankan dan keluarannya dicocokkan. → `referensi/naskah-dan-panel.md`
 3. **Suara:** TTS per kalimat (`tts.py`), rakit (`rakit_audio.py`), ASR (`asr_render.py`), bandingkan (`gerbang_suara.py`), lafal huruf (`ukur_huruf_id.py`, `ukur_er.py`; varian dengan `ukur_huruf.py`). → `referensi/suara-dan-lafal.md`
 4. **Ilustrasi dan render:** `render.py` + `epNNN/scenes.py`, lembar kontak (`kontak.py`). → `referensi/visual-dan-render.md`
@@ -103,7 +103,7 @@ python3 $S/gerak.py $EP/<prefiks>-$EP-musik.mp4
 
 | Gerbang | Ambang lulus |
 |---|---|
-| Naskah | nol [WAJIB] terbuka; narasi pendek ≤ 115 dtk; jumlah kata ±10% setelah revisi |
+| Naskah | nol [WAJIB] terbuka; tiap konsep, definisi, istilah, dan rumus punya rujukan tercatat; narasi pendek ≤ 115 dtk; jumlah kata ±10% setelah revisi |
 | Kode | semua kode jalan, keluaran cocok dengan naskah, layar, deskripsi |
 | Suara | WER ≤ 5% dan nol salah pada istilah, nama, huruf, simbol, angka; tempo maks +5% |
 | Lafal huruf e (beh, ceh, deh, peh, yeh, BPS) | F1 380–720 Hz dan F2 ≥ 1900 Hz; bunyi i (F1 < 300, F2 > 2400) tidak lulus |
@@ -126,6 +126,6 @@ Kanal boleh menetapkan ambang lain di catatannya (mis. ambang musik video panjan
 
 - Berkas lama tidak pernah dihapus atau ditimpa: ganti namanya menjadi `<nama>.sebelum-YYYY-MM-DD-<alasan>` sebelum menyimpan versi baru.
 - Tanpa lagu berhak cipta. Musik dan jingle dibuat sendiri atau berlisensi bebas, dicatat di `musik.md`.
-- Angka dihitung ulang dengan kode dan skripnya disimpan. Jangan mengarang angka atau sumber.
+- Angka dihitung ulang dengan kode dan skripnya disimpan. Konsep dan definisi dicocokkan dengan rujukan yang benar-benar dibaca. Jangan mengarang angka, sumber, atau rujukan.
 - Subagen pemeriksa hanya menulis laporan, tidak memasang paket, dan tidak mengirim apa pun ke luar.
 - Katakan terus terang berkas mana yang belum tersimpan atau gerbang mana yang belum lulus.

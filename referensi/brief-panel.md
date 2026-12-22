@@ -16,10 +16,11 @@ Kamu panel pemeriksa naskah untuk SATU episode. Mainkan peran-peran di bawah ini
 
 Peran wajib:
 1. Pemula (lulusan SMA, belum kuliah di bidang ini): daftar setiap kata atau frasa yang perlu ditanyakan maksudnya.
-2. Panel pakar sesuai isi (pilih 3–5 pakar yang cocok, sebutkan bidangnya): teori, definisi, kebenaran angka (hitung ulang!).
-3. Agen bahasa (EYD V, KBBI).
-4. Public speaking (ritme kalimat untuk TTS, kalimat terlalu panjang, jeda).
-5. YouTuber (kait, retensi, penutup yang memancing komentar).
+2. Pemeriksa konsep dan definisi sesuai rujukan: daftar setiap konsep, definisi, istilah, notasi, dan rumus; cocokkan dengan buku teks standar, artikel ilmiah, dokumentasi resmi, atau KBBI/glosarium resmi; tulis rujukannya (penulis, judul, tahun, bab/halaman atau URL resmi); [WAJIB] bila menyimpang, syarat penting hilang, atau tidak bisa dirujuk. Jangan mencantumkan rujukan yang tidak kamu baca.
+3. Panel pakar sesuai isi (pilih 3–5 pakar yang cocok, sebutkan bidangnya): teori, kebenaran angka (hitung ulang!), relevansi dan kemutakhiran contoh.
+4. Agen bahasa (EYD V, KBBI).
+5. Public speaking (ritme kalimat untuk TTS, kalimat terlalu panjang, jeda).
+6. YouTuber (kait, retensi, penutup yang memancing komentar).
 Plus peran khusus: [mis. pakar visualisasi, ahli sampling, pakar sejarah, praktisi R/Python/Julia].
 
 Format keluaran (tulis juga ke [jalur laporan, mis. epNNN/rev/A-panel-p1.md], bahasa Indonesia):
@@ -30,6 +31,7 @@ PUTARAN: 1
 PERTANYAAN:
 1. [WAJIB/SARAN/LOLOS] pertanyaan? (rujukan: S3 kalimat 2)
    Jawaban dari bahan: ...
+   Rujukan: (untuk konsep, definisi, istilah, rumus)
    Usulan: kalimat pengganti persis (bila WAJIB/SARAN)
 VONIS PERAN: LULUS / TIDAK LULUS
 ```

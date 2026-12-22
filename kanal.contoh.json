@@ -36,7 +36,9 @@
     },
     "putaran_maks": 5,
     "panel": {
-      "wajib": [],
+      "wajib": [
+        "pemeriksa konsep dan definisi sesuai rujukan"
+      ],
       "bila_perlu": []
     },
     "aturan_isi": [],
