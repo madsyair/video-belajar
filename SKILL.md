@@ -63,7 +63,7 @@ Contoh yang tersedia:
 | Aturan isi khas | angka resmi = estimasi tertimbang; sampel representatif; rumus LaTeX | rumusan peluang frekuentis vs Bayesian; "interval kredibel", bukan "selang" |
 | Musik | trek sendiri CC0, dua versi video | trek sendiri CC0, dua versi video |
 
-
+## 1. Format
 
 | | Pendek (vertikal) | Panjang (mendatar) |
 |---|---|---|
