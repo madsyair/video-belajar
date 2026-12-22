@@ -27,7 +27,7 @@ Pakai skill ini saat diminta: menulis atau merevisi naskah episode, mengisi suar
 | `kanal.contoh.json` | templat konfigurasi kanal |
 | `kanal/` | contoh pengaturan kanal: `kosta.json`, `ngopibayes.json` |
 
-Baca berkas referensi yang sesuai sebelum mengerjakan tahapnya. Jangan memuat semuanya sekaligus.
+Baca berkas referensi yang sesuai sebelum mengerjakan tahapnya. Jangan memuat semuanya sekaligus. Bila folder `referensi/`, `skrip/`, dan `kanal/` tidak ada di samping SKILL.md (mis. skill dipasang dari kartu simpan), ambil dari repositori skill ini dengan `git clone` lebih dulu.
 
 ## 0. Sebelum mulai (wajib)
 
