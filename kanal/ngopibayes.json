@@ -84,7 +84,11 @@
    "posterior": "postirier",
    "likelihood": "laiklihud",
    "MCMC": "emsi-emsi",
-   "R": "{R|er,}"
+   "R": "{R|er,}",
+   "B": "{b|beh,}",
+   "C": "{C|ceh,}",
+   "D": "{D|deh,}",
+   "P": "{P|peh,}"
   },
   "musik": {
    "trek": "Ngopi Santai",

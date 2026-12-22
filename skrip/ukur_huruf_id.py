@@ -1,11 +1,11 @@
 """Ukur lafal huruf ejaan Indonesia dari tts/meta.json (uji Des 2026): EP=epNNN python3 skrip/ukur_huruf_id.py
-Suara id-ID-ArdiNeural membaca "be", "pe", "de", "B," dan "D," mendekati "bi/pi/di" (F1 ~200-300, F2 ~2400-2550), jadi ditulis "beh, peh, deh,".
+Suara id-ID-ArdiNeural membaca "be", "ce", "de", "pe", "B," dan "D," mendekati "bi/pi/di" (F1 ~200-300, F2 ~2400-2550), jadi ditulis "beh, ceh, deh, peh,".
 Patokan vokal e (é/è) bukan i: F1 380-720 Hz dan F2 >= 1900 Hz. Jendela: er/es/eh 10-50%, huruf berawal konsonan 40-80% bagian bersuara."""
 import json, os, re, sys, subprocess, numpy as np, parselmouth
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import konfig as K
 EP, D = K.folder_ep()
-JEND = {"er": (.1, .5), "es": (.1, .5), "eh": (.1, .5), "beh": (.4, .8), "peh": (.4, .8), "deh": (.4, .8), "yeh": (.4, .8), "ye": (.4, .8), "e": (.4, .8)}
+JEND = {"er": (.1, .5), "es": (.1, .5), "eh": (.1, .5), "beh": (.4, .8), "ceh": (.4, .8), "peh": (.4, .8), "deh": (.4, .8), "yeh": (.4, .8), "ye": (.4, .8), "e": (.4, .8)}
 meta = json.load(open(D + "/tts/meta.json")); hasil = []
 for m in meta:
     for w in m["words"]:

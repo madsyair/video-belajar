@@ -75,7 +75,11 @@
   "lafal": {
    "R": "{R|er,}",
    "Python": "{Python|paithon}",
-   "BPS": "{BPS|beh, peh, es}"
+   "BPS": "{BPS|beh, peh, es}",
+   "B": "{b|beh,}",
+   "C": "{C|ceh,}",
+   "D": "{D|deh,}",
+   "P": "{P|peh,}"
   },
   "musik": {
    "trek": "Baris demi Baris",

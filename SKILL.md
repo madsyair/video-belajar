@@ -106,7 +106,7 @@ python3 $S/gerak.py $EP/<prefiks>-$EP-musik.mp4
 | Naskah | nol [WAJIB] terbuka; narasi pendek ≤ 115 dtk; jumlah kata ±10% setelah revisi |
 | Kode | semua kode jalan, keluaran cocok dengan naskah, layar, deskripsi |
 | Suara | WER ≤ 5% dan nol salah pada istilah, nama, huruf, simbol, angka; tempo maks +5% |
-| Lafal huruf e (beh, peh, deh, yeh, BPS) | F1 380–720 Hz dan F2 ≥ 1900 Hz; bunyi i (F1 < 300, F2 > 2400) tidak lulus |
+| Lafal huruf e (beh, ceh, deh, peh, yeh, BPS) | F1 380–720 Hz dan F2 ≥ 1900 Hz; bunyi i (F1 < 300, F2 > 2400) tidak lulus |
 | Lafal huruf R "er" | F1 450–700 Hz dan F2 ≥ 1850 Hz |
 | Render | ukuran dan 30 fps sesuai format, ada audio, isi pendek ≤ 120 dtk, zona aman dipatuhi |
 | Keras suara | −14 LUFS ±1, true peak ≤ −1 dBTP |
