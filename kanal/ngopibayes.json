@@ -86,14 +86,16 @@
    "likelihood": "laiklihud",
    "MCMC": "emsi-emsi",
    "R": "{R|er,}",
-   "B": "{b|be}",
+   "B": "{b|B}",
    "C": "{C|ce}",
    "D": "{D|de}",
    "P": "{P|pe}",
    "S": "{S|es}",
-   "BPS": "{BPS|be pe es}",
-   "IHK": "{IHK|i ha ka}",
-   "_catatan_huruf": "Sejak 23 Des 2026 huruf dibaca pendek tanpa h dan tanpa koma di dalam singkatan; R tetap er. Ejaan pendek harus lulus ukur_huruf_id.py; cadangan: bé pé és, lalu be-pe-es."
+   "BPS": "{BPS|B pe es}",
+   "IHK": "{IHK|i ha ka,}",
+   "_catatan_huruf": "Sejak 23 Des 2026 setiap singkatan dieja huruf demi huruf, pendek, tanpa koma di dalam; B selalu ditulis B; huruf ber-e di akhir singkatan ditulis huruf besar (TPT te pe T); koma sesudah singkatan bila huruf akhir menyatu dengan kata berikutnya (IHK i ha ka,). R tetap er. Ejaan baru harus lulus ukur_singkatan.py.",
+   "TPT": "{TPT|te pe T}",
+   "TPAK": "{TPAK|te pe a ka}"
   },
   "musik": {
    "trek": "Ngopi Santai",

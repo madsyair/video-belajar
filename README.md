@@ -65,7 +65,8 @@ python3 $S/gerbang_musik.py          # cek keras suara dan selisih suara-musik
 python3 $S/bungkus.py                # pasang pembuka dan penutup
 python3 $S/srt.py                    # SRT dari potongan subtitle yang sama
 python3 $S/asr_render.py $EP/<prefiks>-$EP.mp4 && python3 $S/gerbang_suara.py   # cek ucapan dengan ASR
-python3 $S/ukur_huruf_id.py && python3 $S/ukur_er.py                 # lafal huruf dan singkatan (be, ce, de, pe, es, BPS, IHK, er)
+python3 $S/ukur_singkatan.py BPS "B pe es"                          # lafal singkatan (dieja pendek, tanpa koma)
+python3 $S/ukur_huruf_id.py && python3 $S/ukur_er.py                 # lafal huruf tunggal dan R "er"
 python3 $S/gerak.py $EP/<prefiks>-$EP-musik.mp4                                 # cek layar diam
 ```
 
