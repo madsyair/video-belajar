@@ -81,7 +81,7 @@ Setiap gerbang diulang sampai lulus, dan setiap putaran dicatat di `harness-log.
 
 1. **Naskah:** riset, tulis, hitung ulang angka, panel pemeriksa. Panel selalu memuat **pemeriksa konsep dan definisi sesuai rujukan** (wajib di semua kanal): setiap konsep, definisi, istilah, notasi, dan rumus dicocokkan dengan buku teks standar, artikel ilmiah, dokumentasi resmi, atau KBBI/glosarium resmi, rujukannya dicatat, dan WAJIB bila menyimpang atau tidak bisa dirujuk. → `referensi/naskah-dan-panel.md`
 2. **Kode:** semua kode di layar dan deskripsi dijalankan dan keluarannya dicocokkan. → `referensi/naskah-dan-panel.md`
-3. **Suara:** TTS per kalimat (`tts.py`), rakit (`rakit_audio.py`), ASR (`asr_render.py`), bandingkan (`gerbang_suara.py`), lafal huruf (`ukur_huruf_id.py`, `ukur_er.py`; varian dengan `ukur_huruf.py`). → `referensi/suara-dan-lafal.md`
+3. **Suara:** TTS per kalimat (`tts.py`), rakit (`rakit_audio.py`), ASR (`asr_render.py`), bandingkan (`gerbang_suara.py`), lafal huruf pendek tanpa h dan tanpa koma di dalam singkatan, mis. BPS "be pe es", IHK "i ha ka" (`ukur_huruf_id.py`, `ukur_er.py`; varian dengan `ukur_huruf.py`). → `referensi/suara-dan-lafal.md`
 4. **Ilustrasi dan render:** `render.py` + `epNNN/scenes.py`, lembar kontak (`kontak.py`). → `referensi/visual-dan-render.md`
 5. **Musik dan gabung:** `mux.py` membuat versi tanpa musik dan bermusik, lalu `gerbang_musik.py`. → `referensi/musik-dan-keras-suara.md`
 6. **Pembuka/penutup dan subtitle:** `merek.py` (sekali per kanal), `bungkus.py`, `srt.py`, `cek_setara.py`, `cek_bungkus.py`. → `referensi/visual-dan-render.md`
@@ -106,8 +106,8 @@ python3 $S/gerak.py $EP/<prefiks>-$EP-musik.mp4
 | Naskah | nol [WAJIB] terbuka; tiap konsep, definisi, istilah, dan rumus punya rujukan tercatat; narasi pendek ≤ 115 dtk; jumlah kata ±10% setelah revisi |
 | Kode | semua kode jalan, keluaran cocok dengan naskah, layar, deskripsi |
 | Suara | WER ≤ 5% dan nol salah pada istilah, nama, huruf, simbol, angka; tempo maks +5% |
-| Lafal huruf e (beh, ceh, deh, peh, yeh, BPS) | F1 380–720 Hz dan F2 ≥ 1900 Hz; bunyi i (F1 < 300, F2 > 2400) tidak lulus |
-| Lafal huruf R "er" | F1 450–700 Hz dan F2 ≥ 1850 Hz |
+| Lafal huruf e, pendek (be, ce, de, pe, es; singkatan seperti BPS dieja "be pe es" tanpa koma) | F1 380–720 Hz dan F2 ≥ 1900 Hz; bunyi i (F1 < 300, F2 > 2400) tidak lulus; tiap huruf ≤ 0,35 dtk, jeda antarhuruf ≤ 0,10 dtk (patokan awal) |
+| Lafal huruf R "er" (tetap) | F1 450–700 Hz dan F2 ≥ 1850 Hz |
 | Render | ukuran dan 30 fps sesuai format, ada audio, isi pendek ≤ 120 dtk, zona aman dipatuhi |
 | Keras suara | −14 LUFS ±1, true peak ≤ −1 dBTP |
 | Bungkus | korelasi audio isi vs jadi > 0,98; durasi pendek ≤ 180 dtk |

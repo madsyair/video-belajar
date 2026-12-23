@@ -1,16 +1,23 @@
 """Ukur lafal huruf ejaan Indonesia dari tts/meta.json (uji Des 2026): EP=epNNN python3 skrip/ukur_huruf_id.py
-Suara id-ID-ArdiNeural membaca "be", "ce", "de", "pe", "B," dan "D," mendekati "bi/pi/di" (F1 ~200-300, F2 ~2400-2550), jadi ditulis "beh, ceh, deh, peh,".
-Patokan vokal e (é/è) bukan i: F1 380-720 Hz dan F2 >= 1900 Hz. Jendela: er/es/eh 10-50%, huruf berawal konsonan 40-80% bagian bersuara."""
+Aturan sejak 23 Des 2026: huruf dibaca pendek ("be pe es"), tanpa koma di dalam singkatan. Uji Des 2026: Ardi pernah membaca "be/ce/de/pe" polos mendekati "bi/ci/di/pi" (F1 ~200-300, F2 ~2400-2550), jadi ejaan pendek wajib lolos skrip ini.
+Patokan vokal e (é/è) bukan i: F1 >= F1_MIN (bawaan 380) dan <= 720 Hz, F2 >= 1900 Hz. Pendek: lama huruf <= DUR_MAKS (0,35 dtk), jeda antarhuruf berurutan <= JEDA_MAKS (0,10 dtk).
+Jendela: er/es/eh/e 10-50%, huruf berawal konsonan 40-80% bagian bersuara."""
 import json, os, re, sys, subprocess, numpy as np, parselmouth
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import konfig as K
 EP, D = K.folder_ep()
-JEND = {"er": (.1, .5), "es": (.1, .5), "eh": (.1, .5), "beh": (.4, .8), "ceh": (.4, .8), "peh": (.4, .8), "deh": (.4, .8), "yeh": (.4, .8), "ye": (.4, .8), "e": (.4, .8)}
+JEND = {"er": (.1, .5), "es": (.1, .5), "eh": (.1, .5), "e": (.1, .5), "beh": (.4, .8), "ceh": (.4, .8), "peh": (.4, .8), "deh": (.4, .8), "yeh": (.4, .8),
+        "be": (.4, .9), "ce": (.4, .9), "de": (.4, .9), "pe": (.4, .9), "ge": (.4, .9), "we": (.4, .9), "ye": (.4, .9),
+        "bé": (.4, .9), "cé": (.4, .9), "dé": (.4, .9), "pé": (.4, .9), "és": (.1, .5)}
+F1_MIN = int(os.environ.get("F1_MIN", "380")); DUR_MAKS = float(os.environ.get("DUR_MAKS", "0.35")); JEDA_MAKS = float(os.environ.get("JEDA_MAKS", "0.10"))
 meta = json.load(open(D + "/tts/meta.json")); hasil = []
 for m in meta:
+    sebelum = None
     for w in m["words"]:
         k = re.sub(r"[^\w]", "", w["w"]).lower()
-        if k not in JEND: continue
+        if k not in JEND: sebelum = None; continue
+        jeda = round(w["t"] - (sebelum["t"] + sebelum["d"]), 3) if sebelum else None
+        sebelum = w
         a0, a1 = JEND[k]
         wav = m["file"].replace(".mp3", ".wav")
         subprocess.run(["ffmpeg","-v","quiet","-y","-i",m["file"],"-ac","1","-ar","22050",wav])
@@ -20,7 +27,8 @@ for m in meta:
         if not ts: hasil.append({"id": f'{m["seg"]}_{m["i"]:02d}', "kata": w["w"], "catatan": "tidak bersuara", "lulus": False}); continue
         n = len(ts); mid = ts[int(n*a0):int(n*a1)+1]
         F1 = int(np.nanmedian([f.get_value_at_time(1, x) for x in mid])); F2 = int(np.nanmedian([f.get_value_at_time(2, x) for x in mid]))
-        hasil.append({"id": f'{m["seg"]}_{m["i"]:02d}', "kata": w["w"], "tts": m["tts"], "F1": F1, "F2": F2, "lulus": 380 <= F1 <= 720 and F2 >= 1900})
+        vokal = F1_MIN <= F1 <= 720 and F2 >= 1900; pendek = w["d"] <= DUR_MAKS and (jeda is None or jeda <= JEDA_MAKS)
+        hasil.append({"id": f'{m["seg"]}_{m["i"]:02d}', "kata": w["w"], "tts": m["tts"], "F1": F1, "F2": F2, "lama": round(w["d"], 3), "jeda_sebelum": jeda, "vokal_lulus": vokal, "pendek_lulus": pendek, "lulus": vokal and pendek})
 os.makedirs(D + "/rev", exist_ok=True); json.dump(hasil, open(D + "/rev/lafal-huruf-id.json", "w"), indent=1, ensure_ascii=False)
 for h in hasil: print(h)
 print("LULUS" if hasil and all(h["lulus"] for h in hasil) else ("TIDAK ADA HURUF" if not hasil else "PERIKSA"))

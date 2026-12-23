@@ -76,11 +76,14 @@
   "lafal": {
    "R": "{R|er,}",
    "Python": "{Python|paithon}",
-   "BPS": "{BPS|beh, peh, es}",
-   "B": "{b|beh,}",
-   "C": "{C|ceh,}",
-   "D": "{D|deh,}",
-   "P": "{P|peh,}"
+   "BPS": "{BPS|be pe es}",
+   "B": "{b|be}",
+   "C": "{C|ce}",
+   "D": "{D|de}",
+   "P": "{P|pe}",
+   "S": "{S|es}",
+   "IHK": "{IHK|i ha ka}",
+   "_catatan_huruf": "Sejak 23 Des 2026 huruf dibaca pendek tanpa h dan tanpa koma di dalam singkatan; R tetap er. Ejaan pendek harus lulus ukur_huruf_id.py; cadangan: bé pé és, lalu be-pe-es."
   },
   "musik": {
    "trek": "Baris demi Baris",
