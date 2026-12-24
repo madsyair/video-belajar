@@ -38,7 +38,7 @@ Bagian `_lanjutan` di `kanal.json` tidak dibaca skrip. Bagian ini dibaca Claude 
 | `bahasa_kode`, `bahasa_kode_utama`, `aturan_kode` | bahasa kode yang boleh dipakai dan aturannya (mis. R memakai `=`) |
 | `format_pendek`, `format_panjang` | ukuran, batas durasi, bentuk video panjang |
 | `putaran_maks`, `gerbang` | batas putaran per gerbang dan nama gerbang kanal |
-| `panel` | peran pemeriksa wajib dan peran bila perlu; "pemeriksa konsep dan definisi sesuai rujukan" selalu ada di daftar wajib |
+| `panel` | peran pemeriksa wajib dan peran bila perlu; "pemeriksa konsep dan definisi sesuai rujukan" selalu ada di daftar wajib, "pemeriksa angka BPS" wajib bila episode memakai data BPS |
 | `aturan_isi` | rumusan definisi, istilah baku, larangan |
 | `lafal` | ejaan TTS khusus kanal (melengkapi kamus lafal) |
 | `musik`, `ambang` | trek dan ambang yang berbeda dari bawaan |
