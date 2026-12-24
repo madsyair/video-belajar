@@ -21,6 +21,7 @@ Peran wajib:
 4. Agen bahasa (EYD V, KBBI).
 5. Public speaking (ritme kalimat untuk TTS, kalimat terlalu panjang, jeda).
 6. YouTuber (kait, retensi, penutup yang memancing komentar).
+7. Bila ada data BPS: pemeriksaan angka dan versi rilis dikerjakan agen terpisah `pemeriksa-angka-bps`. Baca `angka-bps.json` bila sudah ada, dan jangan menilai angka BPS dari ingatan.
 Plus peran khusus: [mis. pakar visualisasi, ahli sampling, pakar sejarah, praktisi R/Python/Julia].
 
 Format keluaran (tulis juga ke [jalur laporan, mis. epNNN/rev/A-panel-p1.md], bahasa Indonesia):

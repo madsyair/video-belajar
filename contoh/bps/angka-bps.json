@@ -1,0 +1,37 @@
+{
+ "diperiksa": "2026-12-24",
+ "tayang": "2027-01-20",
+ "angka": [
+  {
+   "indikator": "Persentase penduduk miskin",
+   "jenis": "estimasi survei (Susenas)",
+   "cakupan": "Indonesia",
+   "periode": "Maret 2026",
+   "nilai_sumber": "8,07%",
+   "tampil": ["8,07%"],
+   "rilis": {
+    "judul": "Persentase Penduduk Miskin Maret 2026 turun menjadi 8,07 persen",
+    "tanggal": "2026-08-05",
+    "url": "https://www.bps.go.id/id/pressrelease/2026/08/05/2594/persentase-penduduk-miskin-maret-2026-turun-menjadi-8-07-persen-.html"
+   },
+   "dibaca_dari": "bps",
+   "versi": "terbaru",
+   "rilis_terbaru": {
+    "periode": "Maret 2026",
+    "tanggal": "2026-08-05",
+    "url": "https://www.bps.go.id/id/pressrelease/2026/08/05/2594/persentase-penduduk-miskin-maret-2026-turun-menjadi-8-07-persen-.html"
+   },
+   "rilis_berikutnya": {"tanggal": "2027-01-15", "perkiraan": true},
+   "konfirmasi": [],
+   "catatan_konfirmasi": "Isi dengan tautan berita utama yang benar-benar dibaca. Contoh ini hanya membaca halaman BPS.",
+   "status": "COCOK"
+  }
+ ],
+ "turunan": [
+  {"tampil": "81 orang", "rumus": "1000 * 0,0807 = 80,7, dibulatkan"}
+ ],
+ "bukan_bps": [
+  {"tampil": "90%", "alasan": "ilustrasi sensitivitas dan spesifisitas"},
+  {"tampil": "1.000 orang", "alasan": "ukuran contoh"}
+ ]
+}

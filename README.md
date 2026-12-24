@@ -25,6 +25,7 @@ referensi/            rincian tiap tahap
   alat.md
 skrip/                skrip produksi video pendek; semua membaca skrip/konfig.py
   panjang/            skrip video panjang (TTS, timeline, campur musik, ASR)
+.claude/agents/       agen pemeriksa angka BPS (angka dan versi rilisnya)
 contoh/               contoh naskah, adegan (scenes.py), perender video panjang, alias ASR
 ```
 
@@ -35,6 +36,8 @@ Claude Code (komputer sendiri atau sesi awan):
 ```
 git clone <alamat-repositori-ini> ~/.claude/skills/video-belajar
 ```
+
+Pasang agennya: `mkdir -p ~/.claude/agents && cp ~/.claude/skills/video-belajar/.claude/agents/*.md ~/.claude/agents/`.
 
 Perbarui dengan `git pull` di folder itu. Di claude.ai, unggah SKILL.md (atau zip folder ini) lewat menu Skills;
 skrip dan referensi tetap diambil dari repositori ini.
@@ -68,6 +71,7 @@ python3 $S/asr_render.py $EP/<prefiks>-$EP.mp4 && python3 $S/gerbang_suara.py   
 python3 $S/ukur_singkatan.py BPS "B pe es"                          # lafal singkatan (dieja pendek, tanpa koma)
 python3 $S/ukur_huruf_id.py && python3 $S/ukur_er.py                 # lafal huruf tunggal dan R "er"
 python3 $S/gerak.py $EP/<prefiks>-$EP-musik.mp4                                 # cek layar diam
+python3 $S/gerbang_bps.py            # cek catatan angka BPS (ditulis agen pemeriksa-angka-bps)
 ```
 
 Naskah dan panel pemeriksa dikerjakan sebelum langkah ini; lihat SKILL.md dan `referensi/`.
