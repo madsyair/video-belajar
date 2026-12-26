@@ -39,7 +39,9 @@
       "wajib": [
         "pemeriksa konsep dan definisi sesuai rujukan"
       ],
-      "bila_perlu": []
+      "bila_perlu": [
+        "pemeriksa angka BPS (wajib bila episode memakai data BPS)"
+      ]
     },
     "aturan_isi": [],
     "lafal": {},

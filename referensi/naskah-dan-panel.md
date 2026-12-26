@@ -12,6 +12,7 @@
 5. **Panel pemeriksa** dijalankan sebagai subagen paralel dengan brief dari `referensi/brief-panel.md`. Peran wajib:
    - pemula (lulusan SMA): mendaftar tiap kata atau frasa yang perlu ditanya maksudnya;
    - pemeriksa konsep dan definisi sesuai rujukan: setiap konsep, definisi, istilah, notasi, dan rumus di naskah, layar, dan deskripsi dicocokkan dengan rujukan tepercaya (buku teks standar, artikel ilmiah atau ulasan bertelaah, dokumentasi resmi bahasa atau paket; KBBI dan glosarium resmi untuk istilah). Rujukan yang dipakai dicatat (penulis, judul, tahun, bab atau halaman, atau URL resmi). WAJIB bila definisi menyimpang dari rujukan, rumus atau notasi tidak cocok, atau klaim tidak bisa dirujuk;
+   - pemeriksa angka BPS (wajib bila episode menyebut data BPS): agen `.claude/agents/pemeriksa-angka-bps.md`, lihat bagian di bawah;
    - 3–5 pakar sesuai isi: teori, definisi, kebenaran angka (hitung ulang);
    - agen bahasa (EYD V, KBBI);
    - public speaking (ritme untuk TTS, kalimat terlalu panjang, jeda);
@@ -38,6 +39,17 @@
 - Catat semua rujukan di laporan (penulis, judul, tahun, bab atau halaman, atau URL resmi) dan salin daftar rujukan inti ke `narasi-final.md`. Rujukan yang relevan untuk penonton boleh dicantumkan di deskripsi.
 - Pemeriksa ini juga dipakai di gerbang ilustrasi (rumus dan label di layar) dan gerbang deskripsi.
 - Rujukan yang tidak benar-benar dibaca tidak boleh dicantumkan. Bila rujukan tidak terjangkau, katakan begitu dan beri PERIKSA, bukan LOLOS.
+
+### Pemeriksa angka BPS (wajib bila episode menyebut data BPS)
+
+Dijalankan oleh agen `pemeriksa-angka-bps`. Agen menjawab dua hal untuk setiap angka: sama atau tidak dengan publikasi BPS, dan masih rilis terbaru atau tidak.
+
+- Dijalankan tiga kali: di gerbang naskah (sebelum TTS), di gerbang deskripsi, dan sebelum video diunggah, karena BPS bisa menerbitkan rilis baru di antara produksi dan jadwal tayang.
+- Hasilnya `epNNN/angka-bps.json` (contoh `contoh/bps/angka-bps.json`) dan laporan `rev/A-angka-bps-pN.md`.
+- `EP=epNNN python3 skrip/gerbang_bps.py` mengecek catatan itu terhadap naskah, layar, deskripsi, dan takarir. Untuk video panjang, beri foldernya sebagai argumen. Pemeriksaan kedaluwarsa setelah 7 hari (ubah lewat `BPS_UMUR_HARI`). Gerbang gagal bila ada angka bersatuan yang belum dicatat sebagai angka BPS, turunan, atau bukan BPS.
+- Gerbang otomatis tidak membuka situs BPS. Lulus gerbang tanpa laporan agen belum cukup.
+- `versi`: `terbaru`, `sengaja-lama` (dengan alasan), atau `usang` (WAJIB diganti).
+- Bila angka diganti, semua angka turunan, gambar, deskripsi, dan komentar sematan ikut dihitung ulang. Untuk video yang sudah jadi, laporkan temuan dulu dan ubah setelah pemakai setuju.
 
 ## Gerbang kode
 

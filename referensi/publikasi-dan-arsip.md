@@ -7,6 +7,8 @@
 - Deskripsi memuat kode episode yang sudah dijalankan (sesuai gaya kode kanal), sumber angka resmi dengan periode, sumber gambar bila ada potret, dan tautan repositori kode bila kanal punya. Video panjang: bab dengan penanda waktu, episode yang dirangkai, sumber sejarah atau riset, kode lengkap.
 - `narasi-final.md`: naskah final + ringkasan pemeriksaan (panel, rumus, angka, tinjauan pemula).
 
+- Angka BPS: jalankan lagi agen `pemeriksa-angka-bps` dan `gerbang_bps.py` pada deskripsi akhir dan sebelum mengunggah. Deskripsi menyebut nama rilis, periode data, dan sumber BPS. Peringatan `rilis berikutnya` ditulis di penanda dan halaman siap unggah supaya dicek ulang.
+
 ## Halaman siap unggah
 
 Halaman pribadi per episode atau gabungan, berisi hari, tanggal, dan jam tayang di atas, video, tombol unduh MP4, deskripsi, tag, dan komentar sematan yang bisa disalin, serta berkas pendukung. Simpan salinan HTML-nya bersama hasil (`halaman-siap-unggah-YYYY-MM-DD.html`). Pemakai mengunggah dan menjadwalkan sendiri di platform. Jangan membuat halaman publik tanpa kata pemakai.
